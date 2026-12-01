@@ -344,7 +344,7 @@ TEMPLATE = """<!doctype html>
 
   header {{ display: flex; align-items: center; gap: 1.2rem; }}
   .id {{ flex: 1; min-width: 0; }}
-  .photo {{ flex: none; width: 5.5rem; height: 5.5rem; border-radius: 50%; object-fit: cover; }}
+  .photo {{ flex: none; width: 5.5rem; height: 5.5rem; object-fit: cover; }}
   header h1 {{ margin: 0; font-size: 1.05rem; line-height: 1.2; font-weight: 400; }}
   header h1 strong {{ font-size: 1.9rem; font-weight: 700; }}
   header ul {{
