@@ -255,6 +255,8 @@ def build():
     i = skip_ws(head, 0)
     name_tex, i = read_group(head, i)
     name_html = conv(name_tex, macros)
+    # In the PDF the name links to this site; on the site itself that link is dropped.
+    name_html = re.sub(r'<a class="plain" href="%s">(.*?)</a>' % re.escape(html.escape(macros["siteurl"], quote=True)), r"\1", name_html)
     j = head.index("{\\small", i)
     links_tex, _ = read_group(head, j)
     # Skipped on the page: the PDF-only version link, and the Website link (it would point at this page).
