@@ -6,7 +6,7 @@ uses (\\cventry, \\cventryone, \\cvline, \\cvbullets, \\href, \\logo, ...) and
 writes one self-contained page with a collapsible block per section.
 
     python3 build_html.py              # with logos
-    python3 build_html.py --no-logos   # text only
+    python3 build_html.py --no-logos   # page starts in plain (no-logo) mode
 
 It stops with an error on any TeX command it does not know, so the page can
 never silently drift from the PDF.
@@ -97,8 +97,6 @@ def url_of(raw, macros):
 
 
 def logo_html(name):
-    if not LOGOS:
-        return ""
     hits = [p for p in glob.glob(os.path.join(HERE, "icons", name + ".*"))]
     if not hits:
         raise FileNotFoundError("no icon file for \\logo{%s}" % name)
@@ -106,8 +104,6 @@ def logo_html(name):
 
 
 def icon_html(name, color):
-    if not LOGOS:
-        return ""
     svg = open(os.path.join(HERE, "icons", "fa", name + ".svg"), encoding="utf-8").read()
     svg = re.sub(r"<!--.*?-->", "", svg, flags=re.S)
     svg = svg.replace("<svg ", '<svg class="icon" aria-hidden="true" fill="%s" ' % ICON_COLORS[color or "black"], 1)
@@ -238,7 +234,7 @@ def section_html(body, macros):
 
 def build():
     tex = strip_comments(open(SRC, encoding="utf-8").read())
-    macros = {"cvurl": macro(tex, "cvurl")}
+    macros = dict(re.findall(r"\\newcommand\{\\(\w+)\}\{(https?://[^}]*)\}", tex))
     doc = tex[tex.index("\\begin{document}") + len("\\begin{document}"):tex.index("\\end{document}")]
 
     first = doc.index("\\section{")
@@ -250,7 +246,9 @@ def build():
     name_html = conv(name_tex, macros)
     j = head.index("{\\small", i)
     links_tex, _ = read_group(head, j)
-    links = [conv(x, macros) for x in links_tex.replace("\\small", "", 1).split("\\sep") if x.strip()]
+    # \versionlink is the PDF's link to its other version; the page has a switch instead.
+    links = [conv(x, macros) for x in links_tex.replace("\\small", "", 1).split("\\sep")
+             if x.strip() and x.strip() != "\\versionlink"]
 
     foot = rest.find("\\blfootnote")
     if foot != -1:
@@ -279,6 +277,7 @@ def build():
         sections="\n\n".join(sections),
         updated=updated,
         cvurl=cvurl,
+        bodyclass="" if LOGOS else "plain",
     )
     with open(OUT, "w", encoding="utf-8") as f:
         f.write(page)
@@ -295,12 +294,18 @@ TEMPLATE = """<!doctype html>
 <!-- Generated from cv.tex by build_html.py. Edit cv.tex, not this file. -->
 <!-- Header icons: Font Awesome Free 6 (https://fontawesome.com), CC BY 4.0. -->
 <style>
-  :root {{ --ink: #111; --muted: #555; --link: #0a9ad6; --rule: #111; }}
+  /* Latin Modern, the typeface of the PDF (GUST Font License). */
+  @font-face {{ font-family: "LM Roman"; src: url("fonts/lmroman10-regular.otf") format("opentype"); font-display: swap; }}
+  @font-face {{ font-family: "LM Roman"; font-weight: 700; src: url("fonts/lmroman10-bold.otf") format("opentype"); font-display: swap; }}
+  @font-face {{ font-family: "LM Roman"; font-style: italic; src: url("fonts/lmroman10-italic.otf") format("opentype"); font-display: swap; }}
+  @font-face {{ font-family: "LM Roman"; font-weight: 700; font-style: italic; src: url("fonts/lmroman10-bolditalic.otf") format("opentype"); font-display: swap; }}
+  @font-face {{ font-family: "LM Roman Caps"; src: url("fonts/lmromancaps10-regular.otf") format("opentype"); font-display: swap; }}
+  :root {{ --ink: #000; --muted: #333; --link: #00aeef; --rule: #000; }}
   * {{ box-sizing: border-box; }}
   html {{ -webkit-text-size-adjust: 100%; }}
   body {{
     margin: 0; color: var(--ink); background: #fff;
-    font: 17px/1.5 "Latin Modern Roman", "CMU Serif", Charter, "Iowan Old Style", Georgia, "Times New Roman", serif;
+    font: 18px/1.4 "LM Roman", "Latin Modern Roman", "CMU Serif", Georgia, "Times New Roman", serif;
   }}
   main {{ max-width: 52rem; margin: 0 auto; padding: 2.5rem 1.25rem 3rem; }}
   a {{ color: var(--link); text-decoration: none; }}
@@ -316,6 +321,23 @@ TEMPLATE = """<!doctype html>
   header li {{ display: inline-flex; align-items: center; white-space: nowrap; }}
 
   .icon {{ width: 1em; height: 1em; margin-right: .35em; flex: none; vertical-align: -0.125em; }}
+  body.plain .icon, body.plain .logo {{ display: none; }}
+  .top {{ display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; }}
+  #logos {{
+    flex: none; display: inline-flex; align-items: center; gap: .45rem;
+    font: inherit; font-size: .9rem; color: var(--ink); background: none; border: 0; padding: 0; cursor: pointer;
+  }}
+  #logos .track {{
+    position: relative; width: 2.1em; height: 1.15em; border-radius: 999px;
+    background: #bbb; transition: background .15s ease;
+  }}
+  #logos .track::after {{
+    content: ""; position: absolute; top: .13em; left: .13em; width: .89em; height: .89em;
+    border-radius: 50%; background: #fff; transition: transform .15s ease;
+  }}
+  #logos[aria-checked="true"] .track {{ background: var(--ink); }}
+  #logos[aria-checked="true"] .track::after {{ transform: translateX(.95em); }}
+  #logos:focus-visible {{ outline: 2px solid var(--link); outline-offset: 3px; border-radius: 999px; }}
   .logo {{ height: 1.15em; width: auto; max-width: 4.5em; object-fit: contain; margin-right: .35em; vertical-align: -0.22em; }}
 
   details {{ margin-top: 1.4rem; }}
@@ -331,7 +353,7 @@ TEMPLATE = """<!doctype html>
   }}
   details[open] > summary::before {{ transform: rotate(90deg); }}
   summary:focus-visible {{ outline: 2px solid var(--link); outline-offset: 3px; }}
-  h2 {{ margin: 0; font-size: 1.15rem; font-weight: 400; font-variant: small-caps; letter-spacing: .03em; }}
+  h2 {{ margin: 0; font-size: 1.2rem; font-weight: 400; font-family: "LM Roman Caps", "LM Roman", Georgia, serif; }}
   .body {{ padding: .6rem 0 0 .4rem; }}
 
   .entry {{ margin-bottom: .8rem; }}
@@ -354,18 +376,21 @@ TEMPLATE = """<!doctype html>
     .row {{ flex-direction: column; }}
     .date {{ white-space: normal; }}
   }}
-  @media (prefers-reduced-motion: reduce) {{ summary::before {{ transition: none; }} }}
+  @media (prefers-reduced-motion: reduce) {{ summary::before, #logos .track, #logos .track::after {{ transition: none; }} }}
   @media print {{
     main {{ max-width: none; padding: 0; }}
-    summary::before {{ display: none; }}
+    summary::before, #logos {{ display: none; }}
     a {{ color: inherit; }}
   }}
 </style>
 </head>
-<body>
+<body class="{bodyclass}">
 <main>
   <header>
-    <h1>{name}</h1>
+    <div class="top">
+      <h1>{name}</h1>
+      <button id="logos" type="button" role="switch" aria-checked="true" title="Show or hide logos and icons">Logos <span class="track"></span></button>
+    </div>
     <ul>
 {links}
     </ul>
@@ -376,6 +401,22 @@ TEMPLATE = """<!doctype html>
   <footer>Updated {updated}. For the latest CV as a PDF, <a href="{cvurl}"><strong>click here</strong></a>.</footer>
 </main>
 <script>
+  // Logos / plain switch; the choice is remembered on this device.
+  (function () {{
+    var btn = document.getElementById("logos"), KEY = "cv-plain";
+    function set(plain) {{
+      document.body.classList.toggle("plain", plain);
+      btn.setAttribute("aria-checked", plain ? "false" : "true");
+    }}
+    var saved = null;
+    try {{ saved = localStorage.getItem(KEY); }} catch (e) {{}}
+    set(saved === null ? document.body.classList.contains("plain") : saved === "1");
+    btn.addEventListener("click", function () {{
+      var plain = !document.body.classList.contains("plain");
+      set(plain);
+      try {{ localStorage.setItem(KEY, plain ? "1" : "0"); }} catch (e) {{}}
+    }});
+  }})();
   // Expand every section for printing, then restore what was collapsed.
   (function () {{
     var closed = [];

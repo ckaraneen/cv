@@ -80,8 +80,12 @@
 
 % Where the latest PDF of this CV lives.
 \newcommand{\cvurl}{https://raw.githubusercontent.com/ckaraneen/cv/master/cv.pdf}
+\newcommand{\plainurl}{https://raw.githubusercontent.com/ckaraneen/cv/master/cv-nologos.pdf}
+\newcommand{\siteurl}{https://ckaraneen.github.io/cv/}
+% Link to the other version of this PDF (the web page has a switch instead).
+\newcommand{\versionlink}{\iflogos\href{\plainurl}{Plain}\else\href{\cvurl}{Logos}\fi}
 
-\newcommand{\sep}{\hspace{1.1em}}
+\newcommand{\sep}{\hspace{0.95em}}
 
 \newcommand\blfootnote[1]{%
   \begingroup
@@ -141,13 +145,15 @@
 
 \vspace{3pt}
 {\small
+  \icon{globe}\href{\siteurl}{Website}\sep
   \icon[YellowOrange]{envelope}\href{mailto:ckaraneen@gmail.com}{Email}\sep
   \icon[Green]{phone}Phone on request\sep
   \icon[scholarblue]{graduation-cap}\href{https://scholar.google.com/citations?hl=en\&user=7k2zzicAAAAJ}{Google Scholar}\sep
   \icon{github}\href{https://www.github.com/ckaraneen}{GitHub}\sep
   \icon[RoyalBlue]{linkedin}\href{https://www.linkedin.com/in/ckaraneen/}{LinkedIn}\sep
   \logo{x_twitter}\href{https://x.com/ckaraneen}{X}\sep
-  \logo{bluesky}\href{https://bsky.app/profile/ckaraneen.bsky.social}{Bluesky}}
+  \logo{bluesky}\href{https://bsky.app/profile/ckaraneen.bsky.social}{Bluesky}\sep
+  \versionlink}
 
 
 %-----------EDUCATION-----------------
