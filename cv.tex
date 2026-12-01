@@ -82,8 +82,9 @@
 \newcommand{\cvurl}{https://ckaraneen.github.io/cv/cv.pdf}
 \newcommand{\plainurl}{https://ckaraneen.github.io/cv/cv-plain.pdf}
 \newcommand{\siteurl}{https://ckaraneen.github.io/}
-% The phone icon: not a link. Hovering shows \phonetext in viewers that
-% support tooltips (an invisible button over the icon carries the tooltip).
+% The phone icon: not a link. The PDF prints "on request" next to it, and
+% hovering shows \phonetext in viewers that support tooltips (an invisible
+% button over the icon carries the tooltip).
 % Without logos the text itself is printed.
 \newcommand{\phonetext}{Email me for my number/WhatsApp}
 \newsavebox{\phonebox}
@@ -94,7 +95,7 @@
     \pdfannot width \wd\phonebox height \ht\phonebox depth \dp\phonebox
       {/Subtype /Widget /FT /Btn /Ff 65536 /T (phone) /TU (\phonetext) /F 4 /H /N}%
     \pdfcatalog{/AcroForm << /Fields [\the\pdflastannot\space 0 R] >>}%
-    \usebox{\phonebox}%
+    \usebox{\phonebox}\hspace{0.3em}on request%
   \else
     \phonetext
   \fi
@@ -187,13 +188,13 @@
     {\href{https://www.ece.tuc.gr/en/home}{\color{black}{M.Eng., School of Electrical \& Computer Engineering}}}
 \end{cvlist}
 
-%-----------RESEARCH EXPERIENCE-----------------
-\section{Research Experience}
+%-----------RESEARCH-----------------
+\section{Research}
 \begin{cvlist}
   \cventry
     {\href{https://lindsay-lab.github.io/}{\logo{lindsaylab}Lindsay Lab}\textnormal{,} \href{https://www.nyu.edu/}{New York University}}
     {Sept. 2025 -- present}
-    {Graduate Researcher}
+    {Graduate Researcher. Advisor: Grace W. Lindsay}
     \cvdesc{Modeling how attention contributes to learning to learn and generalization. See \href{https://raw.githubusercontent.com/ckaraneen/posters/main/ccn-2026.pdf}{poster}.}
   \cventry
     {\href{https://neural-circuits-and-algorithms.github.io/}{\logo{dddc}Chklovskii Lab}\textnormal{,} \href{https://www.simonsfoundation.org/flatiron/center-for-computational-neuroscience/}{\logo[4em]{flatiron}Flatiron Institute}}
@@ -220,15 +221,15 @@
     }
 \end{cvlist}
 
-%-----------ENGINEERING EXPERIENCE-----------------
-\section{Engineering Experience}
+%-----------ENGINEERING-----------------
+\section{Engineering}
 \begin{cvlist}
   \cventry
     {\href{https://mist.io/}{\logo{mistio}mist.io} \normalfont\small(\href{https://www.ekathimerini.com/economy/1222675/us-firms-buying-greek-startups/}{acquired by} \href{https://www.dell.com/}{\logo{dell}Dell})}
     {April 2021 -- July 2022}
     {Software \& Systems Engineer}
     \cvbullets{
-      \item Developed features and fixed issues in the \textit{api} and \textit{tests} submodules of both editions. See \href{https://github.com/mistio/mist.api/commits?author=ckarageorgkaneen@gmail.com}{contributions}.
+      \item Developed features and fixed issues in the \textit{api} and \textit{tests} submodules of both editions. See \href{https://github.com/mistio/mist.api/commits?author=ckaraneen}{contributions}.
       \item Wrote the API and functional tests of a distributed micro-services project for \href{https://www.juniper.net/}{\logo{juniper}Juniper Networks}.
     }
   \cventry
@@ -275,8 +276,8 @@
     {June 2013 -- July 2013}
 \end{cvlist}
 
-%-----------PREPRINTS & PUBLICATIONS-----------------
-\section{Preprints \& Publications}
+%-----------PUBLICATIONS-----------------
+\section{Publications}
 \begin{itemize}[label={},labelwidth=0pt,labelsep=0pt,leftmargin=0.12in+1.2em,itemindent=-1.2em,itemsep=1pt,topsep=2pt,partopsep=0pt]
 % TODO: replace "in preparation" with the preprint links once they are out.
 \item \textbf{Christos Karaneen}, Arkarup Banerjee, ``\textit{How learning can evolve into instinct}'', in preparation
@@ -314,8 +315,8 @@
     {March 2024}
 \end{cvlist}
 
-%-----------AWARDS, FELLOWSHIPS & FUNDING-----------------
-\section{Awards, Fellowships \& Funding}
+%-----------AWARDS-----------------
+\section{Awards}
 \begin{cvlist}
   \cvline
     {\blacklink{https://gsas.nyu.edu/admissions/financial-aid/graduate-school-fellowships-and-assistantships.html}{\textit{Henry M. MacCracken Fellowship}}, NYU Ph.D.: \$36,050/year}
@@ -340,12 +341,12 @@
     {Dec. 2022 -- March 2023}
 \end{cvlist}
 
-%-----------MENTORING & TEACHING-----------------
-\section{Mentoring \& Teaching}
+%-----------MENTORING-----------------
+% TODO: rename to "Mentoring \& Teaching" and add teaching / TA work at NYU, if any.
+\section{Mentoring}
 \begin{cvlist}
-  % TODO: add teaching / TA work at NYU, if any.
   \cvline
-    {\href{https://www.linkedin.com/in/henry-flynn/}{\textit{Henry J. Flynn}}, \href{https://drexel.edu/}{\logo{drexel}Drexel University} student, Poirazi Lab: under my supervision, built on my PyBpod work and improved the \href{https://github.com/Poirazi-Lab/mouse2afc}{Mouse2AFC protocol}.}
+    {\href{https://www.linkedin.com/in/henry-flynn/}{\textit{Henry J. Flynn}} (\href{https://drexel.edu/}{\logo{drexel}Drexel University}): supervised improvements to \href{https://github.com/Poirazi-Lab/mouse2afc}{Mouse2AFC}}
     {April 2023 -- Aug. 2023}
 \end{cvlist}
 

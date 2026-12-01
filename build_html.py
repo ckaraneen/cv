@@ -22,8 +22,11 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 SRC = os.path.join(HERE, "cv.tex")
 OUT = os.path.join(HERE, "index.html")
 
+# Page title and description: the browser tab, search results and link previews (Slack, X, Bluesky, ...).
+DESCRIPTION = "CV of Christos Karaneen, Cognitive Science Ph.D. student at NYU."
+
 # Sections that start expanded; the rest start collapsed.
-OPEN_SECTIONS = {"Education", "Research Experience", "Preprints & Publications"}
+OPEN_SECTIONS = {"Education", "Research", "Publications"}
 
 LOGOS = "--no-logos" not in sys.argv
 
@@ -254,9 +257,9 @@ def build():
     name_html = conv(name_tex, macros)
     j = head.index("{\\small", i)
     links_tex, _ = read_group(head, j)
-    # \versionlink is the PDF's link to its other version; the page has a switch instead.
+    # Skipped on the page: the PDF-only version link, and the Website link (it would point at this page).
     links = [conv(x, macros) for x in links_tex.replace("\\small", "", 1).split("\\sep")
-             if x.strip() and x.strip() != "\\versionlink"]
+             if x.strip() and x.strip() != "\\versionlink" and "\\siteurl" not in x]
 
     foot = rest.find("\\blfootnote")
     if foot != -1:
@@ -279,12 +282,15 @@ def build():
     updated = datetime.date.today().strftime("%B %Y")
     cvurl = html.escape(macros["cvurl"], quote=True)
     page = TEMPLATE.format(
-        title=html.escape(title_name),
+        title=html.escape(DESCRIPTION, quote=True),
         name=name_html,
         links="\n".join("      <li>%s</li>" % x for x in links),
         sections="\n\n".join(sections),
         updated=updated,
         cvurl=cvurl,
+        description=html.escape(DESCRIPTION, quote=True),
+        siteurl=html.escape(macros["siteurl"], quote=True),
+        initials="".join(w[0] for w in title_name.split()[:2]).upper(),
         dlicon=icon_html("download", "black").replace('class="icon"', 'class="ui-icon"').replace('fill="#111"', 'fill="currentColor"'),
         plainurl=html.escape(macros["plainurl"], quote=True),
         bodyclass="" if LOGOS else "plain",
@@ -300,7 +306,16 @@ TEMPLATE = """<!doctype html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{title}</title>
-<meta name="description" content="{title} - curriculum vitae">
+<meta name="description" content="{description}">
+<link rel="canonical" href="{siteurl}">
+<meta property="og:type" content="profile">
+<meta property="og:title" content="{title}">
+<meta property="og:description" content="{description}">
+<meta property="og:url" content="{siteurl}">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="{title}">
+<meta name="twitter:description" content="{description}">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23000'/%3E%3Ctext x='32' y='43' font-family='Georgia,serif' font-size='30' font-weight='700' text-anchor='middle' fill='%23fff'%3E{initials}%3C/text%3E%3C/svg%3E">
 <!-- Generated from cv.tex by build_html.py. Edit cv.tex, not this file. -->
 <!-- Header icons: Font Awesome Free 6 (https://fontawesome.com), CC BY 4.0. -->
 <style>
