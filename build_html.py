@@ -331,7 +331,9 @@ TEMPLATE = """<!doctype html>
 
   .icon {{ width: 1em; height: 1em; margin-right: .35em; flex: none; vertical-align: -0.125em; }}
   body.plain .icon, body.plain .logo {{ display: none; }}
-  .top {{ display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; }}
+  .top {{ display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: .4rem 1rem; }}
+  .tools {{ display: flex; flex-wrap: wrap; align-items: center; gap: .3rem .9rem; font-size: .9rem; }}
+  .dl {{ white-space: nowrap; }}
   #logos {{
     flex: none; display: inline-flex; align-items: center; gap: .45rem;
     font: inherit; font-size: .9rem; color: var(--ink); background: none; border: 0; padding: 0; cursor: pointer;
@@ -399,7 +401,7 @@ TEMPLATE = """<!doctype html>
   @media (prefers-reduced-motion: reduce) {{ summary::before, #logos .track, #logos .track::after {{ transition: none; }} }}
   @media print {{
     main {{ max-width: none; padding: 0; }}
-    summary::before, #logos {{ display: none; }}
+    summary::before, .tools {{ display: none; }}
     a {{ color: inherit; }}
   }}
 </style>
@@ -409,7 +411,10 @@ TEMPLATE = """<!doctype html>
   <header>
     <div class="top">
       <h1>{name}</h1>
-      <button id="logos" type="button" role="switch" aria-checked="true" title="Show or hide logos and icons">Logos <span class="track"></span></button>
+      <div class="tools">
+        <a id="dl" class="dl" href="{cvurl}" data-logos="{cvurl}" data-plain="{plainurl}" download>Download PDF</a>
+        <button id="logos" type="button" role="switch" aria-checked="true" title="Show or hide logos and icons">Logos <span class="track"></span></button>
+      </div>
     </div>
     <ul>
 {links}
@@ -423,10 +428,11 @@ TEMPLATE = """<!doctype html>
 <script>
   // Logos / plain switch; the choice is remembered on this device.
   (function () {{
-    var btn = document.getElementById("logos"), KEY = "cv-plain";
+    var btn = document.getElementById("logos"), dl = document.getElementById("dl"), KEY = "cv-plain";
     function set(plain) {{
       document.body.classList.toggle("plain", plain);
       btn.setAttribute("aria-checked", plain ? "false" : "true");
+      dl.href = plain ? dl.dataset.plain : dl.dataset.logos;  // download matches the switch
     }}
     var saved = null;
     try {{ saved = localStorage.getItem(KEY); }} catch (e) {{}}
