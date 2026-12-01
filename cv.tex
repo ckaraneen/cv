@@ -82,8 +82,23 @@
 \newcommand{\cvurl}{https://raw.githubusercontent.com/ckaraneen/cv/master/cv.pdf}
 \newcommand{\plainurl}{https://raw.githubusercontent.com/ckaraneen/cv/master/cv-nologos.pdf}
 \newcommand{\siteurl}{https://ckaraneen.github.io/cv/}
-% Link to the other version of this PDF (the web page has a switch instead).
-\newcommand{\versionlink}{\iflogos\href{\plainurl}{Plain}\else\href{\cvurl}{Logos}\fi}
+% The phone icon: not a link. Hovering shows \phonetext in viewers that
+% support tooltips (an invisible button over the icon carries the tooltip).
+% Without logos the text itself is printed.
+\newcommand{\phonetext}{Email me for my number/WhatsApp}
+\newsavebox{\phonebox}
+\newcommand{\phonelink}{%
+  \iflogos
+    \sbox{\phonebox}{{\small\textcolor{Green}{\faIcon{phone}}}}%
+    \leavevmode
+    \pdfannot width \wd\phonebox height \ht\phonebox depth \dp\phonebox
+      {/Subtype /Widget /FT /Btn /Ff 65536 /T (phone) /TU (\phonetext) /F 4 /H /N}%
+    \pdfcatalog{/AcroForm << /Fields [\the\pdflastannot\space 0 R] >>}%
+    \usebox{\phonebox}%
+  \else
+    \phonetext
+  \fi
+}
 
 \newcommand{\sep}{\hspace{0.95em}}
 
@@ -147,13 +162,12 @@
 {\small
   \icon{globe}\href{\siteurl}{Website}\sep
   \icon[YellowOrange]{envelope}\href{mailto:ckaraneen@gmail.com}{Email}\sep
-  \icon[Green]{phone}Phone on request\sep
+  \phonelink\sep
   \icon[scholarblue]{graduation-cap}\href{https://scholar.google.com/citations?hl=en\&user=7k2zzicAAAAJ}{Google Scholar}\sep
   \icon{github}\href{https://www.github.com/ckaraneen}{GitHub}\sep
   \icon[RoyalBlue]{linkedin}\href{https://www.linkedin.com/in/ckaraneen/}{LinkedIn}\sep
   \logo{x_twitter}\href{https://x.com/ckaraneen}{X}\sep
-  \logo{bluesky}\href{https://bsky.app/profile/ckaraneen.bsky.social}{Bluesky}\sep
-  \versionlink}
+  \logo{bluesky}\href{https://bsky.app/profile/ckaraneen.bsky.social}{Bluesky}}
 
 
 %-----------EDUCATION-----------------
@@ -182,26 +196,22 @@
     {Graduate Researcher}
     % TODO: once the CCN poster PDF is on GitHub, change the next line to
     % "... See \href{<poster url>}{poster}."
-    \cvbullets{
-      \item Modeling how attention contributes to learning to learn and generalization. See \href{https://openreview.net/pdf?id=UL8hnsCqxQ}{abstract}.
-    }
+    \cvdesc{Modeling how attention contributes to learning to learn and generalization. See \href{https://openreview.net/pdf?id=UL8hnsCqxQ}{abstract}.}
   \cventry
     {\href{https://neural-circuits-and-algorithms.github.io/}{\logo{dddc}Chklovskii Lab}\textnormal{,} \href{https://www.simonsfoundation.org/flatiron/center-for-computational-neuroscience/}{\logo[4em]{flatiron}Flatiron Institute}}
     {May 2025 -- Aug. 2025}
     {\href{https://apply.interfolio.com/159680}{\color{black}{Summer Research Intern}}, Center for Computational Neuroscience}
-    \cvbullets{\item Assessed the reproducibility of connectome-constrained circuit models. See \href{https://doi.org/10.64898/2026.04.18.717873}{Karaneen et al., 2026}.}
+    \cvdesc{Assessed the reproducibility of connectome-constrained circuit models. See \href{https://doi.org/10.64898/2026.04.18.717873}{Karaneen et al., 2026}.}
   \cventry
     {\href{https://www.arkabanerjeelab.com/}{\logo{brainwire}Banerjee Lab}\textnormal{,} \href{https://www.cshl.edu/}{\logo{cshl}Cold Spring Harbor Laboratory}}
     {June 2024 -- Nov. 2024}
     {Summer + Fall Research Intern, \href{https://www.cshl.edu/research/neuroscience/neuroai/}{NeuroAI program}}
-    \cvbullets{
-      \item Explored how learned behavior evolves into instinct. See \href{https://raw.githubusercontent.com/ckaraneen/brain-neuroai-workshop-2024/main/poster.pdf}{poster}.
-    }
+    \cvdesc{Explored how learned behavior evolves into instinct. See \href{https://raw.githubusercontent.com/ckaraneen/brain-neuroai-workshop-2024/main/poster.pdf}{poster}.}
   \cventry
     {\href{http://kordinglab.com/}{\logo{kordinglab}Kording Lab}\textnormal{,} \href{https://www.upenn.edu/}{\logo{upenn}University of Pennsylvania}}
     {Dec. 2022 -- March 2023}
     {Visiting Research Scholar}
-    \cvbullets{\item Investigated how meta-learning synaptic plasticity rules can best approximate gradient descent.}
+    \cvdesc{Investigated how meta-learning synaptic plasticity rules can best approximate gradient descent.}
   \cventry
     {\href{https://dendrites.gr/}{\logo{poirazilab}Poirazi Lab}\textnormal{,} \href{https://www.imbb.forth.gr/en/}{\logo{imbb}IMBB-FoRTH}}
     {July 2022 -- April 2024}
@@ -227,7 +237,7 @@
     {\href{https://grnet.gr/en/}{\logo{grnet}Greek Research \& Technology Network}}
     {May 2020 -- April 2021}
     {Software \& Systems Engineer}
-    \cvbullets{\item Built, alongside one lead developer, and maintained v1 of \href{https://en.mitos.gov.gr/}{\logo{mitos}mitos}, the Greek National Registry of Public Services (Εθνικό Μητρώο Διαδικασιών). See \href{https://github.com/ckaraneen/diavlos}{diavlos}.}
+    \cvdesc{Built, alongside one lead developer, and maintained v1 of \href{https://en.mitos.gov.gr/}{\logo{mitos}mitos}, the Greek National Registry of Public Services (Εθνικό Μητρώο Διαδικασιών). See \href{https://github.com/ckaraneen/diavlos}{diavlos}.}
   \cventry
     {\href{https://www.myrmex-inc.com/}{\logo{myrmex}Myrmex} \normalfont\small(\href{https://www.ekathimerini.com/economy/1185079/britains-ocado-buys-out-greek-startup-myrmex/}{acquired by} \href{https://www.ocado.com}{\logo{ocado}Ocado})}
     {Sept. 2019 -- March 2020}
@@ -256,7 +266,7 @@
     {\href{https://summerofcode.withgoogle.com/}{\logo{gsoc}Google Summer of Code}\textnormal{,} \href{https://gfoss.eu/}{\logo{gfoss}Open Technologies Alliance}}
     {Summer 2018}
     {Software Engineer Intern}
-    \cvbullets{\item Built a tool that extracts the responsibilities assigned to public administration organizations from Greece's Official Government Gazette. See \href{https://github.com/ckaraneen/ggx}{ggx}.}
+    \cvdesc{Built a tool that extracts the responsibilities assigned to public administration organizations from Greece's Official Government Gazette. See \href{https://github.com/ckaraneen/ggx}{ggx}.}
   \cventryone
     {\href{https://olathens.gr/}{\logo{openlab}Open Lab Athens}}
     {Software Engineer Intern}
@@ -348,5 +358,5 @@
 %   \item \textbf{Programming}: ...
 % \end{cvlist}
 
-\blfootnote{\small Updated \ifcase\month\or January\or February\or March\or April\or May\or June\or July\or August\or September\or October\or November\or December\fi\ \number\year. For the latest CV, \href{\cvurl}{\textbf{click here}}.}
+\blfootnote{\small Updated \ifcase\month\or January\or February\or March\or April\or May\or June\or July\or August\or September\or October\or November\or December\fi\ \number\year. Latest CV: \href{\cvurl}{\textbf{standard}} or \href{\plainurl}{\textbf{plain}} (no logos).}
 \end{document}

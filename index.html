@@ -52,6 +52,17 @@
   #logos[aria-checked="true"] .track { background: var(--ink); }
   #logos[aria-checked="true"] .track::after { transform: translateX(.95em); }
   #logos:focus-visible { outline: 2px solid var(--link); outline-offset: 3px; border-radius: 999px; }
+  .alt { display: none; }
+  body.plain .alt { display: inline; }
+  .tip { position: relative; cursor: help; }
+  body.plain .tip { cursor: auto; }
+  body.plain .tip::after { display: none; }
+  .tip .icon { margin-right: 0; }
+  .tip:hover::after, .tip:focus::after {
+    content: attr(data-tip); position: absolute; left: 50%; top: 130%; transform: translateX(-50%);
+    white-space: nowrap; background: var(--ink); color: #fff; font-size: .8rem; padding: .1rem .5rem; border-radius: 3px; z-index: 1;
+  }
+  .desc { margin: .15rem 0 0; }
   .logo { height: 1.15em; width: auto; max-width: 4.5em; object-fit: contain; margin-right: .35em; vertical-align: -0.22em; }
 
   details { margin-top: 1.4rem; }
@@ -108,7 +119,7 @@
     <ul>
       <li><svg class="icon" aria-hidden="true" fill="#111" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path d="M352 256c0 22.2-1.2 43.6-3.3 64l-185.3 0c-2.2-20.4-3.3-41.8-3.3-64s1.2-43.6 3.3-64l185.3 0c2.2 20.4 3.3 41.8 3.3 64zm28.8-64l123.1 0c5.3 20.5 8.1 41.9 8.1 64s-2.8 43.5-8.1 64l-123.1 0c2.1-20.6 3.2-42 3.2-64s-1.1-43.4-3.2-64zm112.6-32l-116.7 0c-10-63.9-29.8-117.4-55.3-151.6c78.3 20.7 142 77.5 171.9 151.6zm-149.1 0l-176.6 0c6.1-36.4 15.5-68.6 27-94.7c10.5-23.6 22.2-40.7 33.5-51.5C239.4 3.2 248.7 0 256 0s16.6 3.2 27.8 13.8c11.3 10.8 23 27.9 33.5 51.5c11.6 26 20.9 58.2 27 94.7zm-209 0L18.6 160C48.6 85.9 112.2 29.1 190.6 8.4C165.1 42.6 145.3 96.1 135.3 160zM8.1 192l123.1 0c-2.1 20.6-3.2 42-3.2 64s1.1 43.4 3.2 64L8.1 320C2.8 299.5 0 278.1 0 256s2.8-43.5 8.1-64zM194.7 446.6c-11.6-26-20.9-58.2-27-94.6l176.6 0c-6.1 36.4-15.5 68.6-27 94.6c-10.5 23.6-22.2 40.7-33.5 51.5C272.6 508.8 263.3 512 256 512s-16.6-3.2-27.8-13.8c-11.3-10.8-23-27.9-33.5-51.5zM135.3 352c10 63.9 29.8 117.4 55.3 151.6C112.2 482.9 48.6 426.1 18.6 352l116.7 0zm358.1 0c-30 74.1-93.6 130.9-171.9 151.6c25.5-34.2 45.2-87.7 55.3-151.6l116.7 0z"/></svg><a href="https://ckaraneen.github.io/cv/">Website</a></li>
       <li><svg class="icon" aria-hidden="true" fill="#FAA21A" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path d="M48 64C21.5 64 0 85.5 0 112c0 15.1 7.1 29.3 19.2 38.4L236.8 313.6c11.4 8.5 27 8.5 38.4 0L492.8 150.4c12.1-9.1 19.2-23.3 19.2-38.4c0-26.5-21.5-48-48-48L48 64zM0 176L0 384c0 35.3 28.7 64 64 64l384 0c35.3 0 64-28.7 64-64l0-208L294.4 339.2c-22.8 17.1-54 17.1-76.8 0L0 176z"/></svg><a href="mailto:ckaraneen@gmail.com">Email</a></li>
-      <li><svg class="icon" aria-hidden="true" fill="#00A64F" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path d="M164.9 24.6c-7.7-18.6-28-28.5-47.4-23.2l-88 24C12.1 30.2 0 46 0 64C0 311.4 200.6 512 448 512c18 0 33.8-12.1 38.6-29.5l24-88c5.3-19.4-4.6-39.7-23.2-47.4l-96-40c-16.3-6.8-35.2-2.1-46.3 11.6L304.7 368C234.3 334.7 177.3 277.7 144 207.3L193.3 167c13.7-11.2 18.4-30 11.6-46.3l-40-96z"/></svg>Phone on request</li>
+      <li><span class="tip" tabindex="0" role="note" data-tip="Email me for my number/WhatsApp" aria-label="Email me for my number/WhatsApp"><svg class="icon" aria-hidden="true" fill="#00A64F" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path d="M164.9 24.6c-7.7-18.6-28-28.5-47.4-23.2l-88 24C12.1 30.2 0 46 0 64C0 311.4 200.6 512 448 512c18 0 33.8-12.1 38.6-29.5l24-88c5.3-19.4-4.6-39.7-23.2-47.4l-96-40c-16.3-6.8-35.2-2.1-46.3 11.6L304.7 368C234.3 334.7 177.3 277.7 144 207.3L193.3 167c13.7-11.2 18.4-30 11.6-46.3l-40-96z"/></svg><span class="alt">Email me for my number/WhatsApp</span></span></li>
       <li><svg class="icon" aria-hidden="true" fill="#4285F4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512"><path d="M320 32c-8.1 0-16.1 1.4-23.7 4.1L15.8 137.4C6.3 140.9 0 149.9 0 160s6.3 19.1 15.8 22.6l57.9 20.9C57.3 229.3 48 259.8 48 291.9l0 28.1c0 28.4-10.8 57.7-22.3 80.8c-6.5 13-13.9 25.8-22.5 37.6C0 442.7-.9 448.3 .9 453.4s6 8.9 11.2 10.2l64 16c4.2 1.1 8.7 .3 12.4-2s6.3-6.1 7.1-10.4c8.6-42.8 4.3-81.2-2.1-108.7C90.3 344.3 86 329.8 80 316.5l0-24.6c0-30.2 10.2-58.7 27.9-81.5c12.9-15.5 29.6-28 49.2-35.7l157-61.7c8.2-3.2 17.5 .8 20.7 9s-.8 17.5-9 20.7l-157 61.7c-12.4 4.9-23.3 12.4-32.2 21.6l159.6 57.6c7.6 2.7 15.6 4.1 23.7 4.1s16.1-1.4 23.7-4.1L624.2 182.6c9.5-3.4 15.8-12.5 15.8-22.6s-6.3-19.1-15.8-22.6L343.7 36.1C336.1 33.4 328.1 32 320 32zM128 408c0 35.3 86 72 192 72s192-36.7 192-72L496.7 262.6 354.5 314c-11.1 4-22.8 6-34.5 6s-23.5-2-34.5-6L143.3 262.6 128 408z"/></svg><a href="https://scholar.google.com/citations?hl=en&amp;user=7k2zzicAAAAJ">Google Scholar</a></li>
       <li><svg class="icon" aria-hidden="true" fill="#111" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 496 512"><path d="M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6zm-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3zm44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9zM244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 383.5 8 244.8 8zM97.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1zm-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7zm32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1zm-11.4-14.7c-1.6 1-1.6 3.6 0 5.9 1.6 2.3 4.3 3.3 5.6 2.3 1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2z"/></svg><a href="https://www.github.com/ckaraneen">GitHub</a></li>
       <li><svg class="icon" aria-hidden="true" fill="#0071BC" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><path d="M416 32H31.9C14.3 32 0 46.5 0 64.3v383.4C0 465.5 14.3 480 31.9 480H416c17.6 0 32-14.5 32-32.3V64.3c0-17.8-14.4-32.3-32-32.3zM135.4 416H69V202.2h66.5V416zm-33.2-243c-21.3 0-38.5-17.3-38.5-38.5S80.9 96 102.2 96c21.2 0 38.5 17.3 38.5 38.5 0 21.3-17.2 38.5-38.5 38.5zm282.1 243h-66.4V312c0-24.8-.5-56.7-34.5-56.7-34.6 0-39.9 27-39.9 54.9V416h-66.4V202.2h63.7v29.2h.9c8.9-16.8 30.6-34.5 62.9-34.5 67.2 0 79.7 44.3 79.7 101.9V416z"/></svg><a href="https://www.linkedin.com/in/ckaraneen/">LinkedIn</a></li>
@@ -137,19 +148,19 @@
 <div class="body">
 <div class="entry"><div class="row"><div class="what"><strong><a href="https://lindsay-lab.github.io/"><img class="logo" src="icons/lindsaylab.png" alt="">Lindsay Lab</a><span class="n">,</span> <a href="https://www.nyu.edu/">New York University</a></strong></div><div class="date">Sept. 2025 – present</div></div>
 <div class="role">Graduate Researcher</div>
-<ul><li>Modeling how attention contributes to learning to learn and generalization. See <a href="https://openreview.net/pdf?id=UL8hnsCqxQ">abstract</a>.</li></ul>
+<p class="desc">Modeling how attention contributes to learning to learn and generalization. See <a href="https://openreview.net/pdf?id=UL8hnsCqxQ">abstract</a>.</p>
 </div>
 <div class="entry"><div class="row"><div class="what"><strong><a href="https://neural-circuits-and-algorithms.github.io/"><img class="logo" src="icons/dddc.png" alt="">Chklovskii Lab</a><span class="n">,</span> <a href="https://www.simonsfoundation.org/flatiron/center-for-computational-neuroscience/"><img class="logo" src="icons/flatiron.png" alt="">Flatiron Institute</a></strong></div><div class="date">May 2025 – Aug. 2025</div></div>
 <div class="role"><a class="plain" href="https://apply.interfolio.com/159680">Summer Research Intern</a>, Center for Computational Neuroscience</div>
-<ul><li>Assessed the reproducibility of connectome-constrained circuit models. See <a href="https://doi.org/10.64898/2026.04.18.717873">Karaneen et al., 2026</a>.</li></ul>
+<p class="desc">Assessed the reproducibility of connectome-constrained circuit models. See <a href="https://doi.org/10.64898/2026.04.18.717873">Karaneen et al., 2026</a>.</p>
 </div>
 <div class="entry"><div class="row"><div class="what"><strong><a href="https://www.arkabanerjeelab.com/"><img class="logo" src="icons/brainwire.png" alt="">Banerjee Lab</a><span class="n">,</span> <a href="https://www.cshl.edu/"><img class="logo" src="icons/cshl.png" alt="">Cold Spring Harbor Laboratory</a></strong></div><div class="date">June 2024 – Nov. 2024</div></div>
 <div class="role">Summer + Fall Research Intern, <a href="https://www.cshl.edu/research/neuroscience/neuroai/">NeuroAI program</a></div>
-<ul><li>Explored how learned behavior evolves into instinct. See <a href="https://raw.githubusercontent.com/ckaraneen/brain-neuroai-workshop-2024/main/poster.pdf">poster</a>.</li></ul>
+<p class="desc">Explored how learned behavior evolves into instinct. See <a href="https://raw.githubusercontent.com/ckaraneen/brain-neuroai-workshop-2024/main/poster.pdf">poster</a>.</p>
 </div>
 <div class="entry"><div class="row"><div class="what"><strong><a href="http://kordinglab.com/"><img class="logo" src="icons/kordinglab.jpg" alt="">Kording Lab</a><span class="n">,</span> <a href="https://www.upenn.edu/"><img class="logo" src="icons/upenn.jpg" alt="">University of Pennsylvania</a></strong></div><div class="date">Dec. 2022 – March 2023</div></div>
 <div class="role">Visiting Research Scholar</div>
-<ul><li>Investigated how meta-learning synaptic plasticity rules can best approximate gradient descent.</li></ul>
+<p class="desc">Investigated how meta-learning synaptic plasticity rules can best approximate gradient descent.</p>
 </div>
 <div class="entry"><div class="row"><div class="what"><strong><a href="https://dendrites.gr/"><img class="logo" src="icons/poirazilab.jpg" alt="">Poirazi Lab</a><span class="n">,</span> <a href="https://www.imbb.forth.gr/en/"><img class="logo" src="icons/imbb.jpg" alt="">IMBB-FoRTH</a></strong></div><div class="date">July 2022 – April 2024</div></div>
 <div class="role">Research Intern &amp; M.Sc. Fellow</div>
@@ -167,7 +178,7 @@
 </div>
 <div class="entry"><div class="row"><div class="what"><strong><a href="https://grnet.gr/en/"><img class="logo" src="icons/grnet.jpg" alt="">Greek Research &amp; Technology Network</a></strong></div><div class="date">May 2020 – April 2021</div></div>
 <div class="role">Software &amp; Systems Engineer</div>
-<ul><li>Built, alongside one lead developer, and maintained v1 of <a href="https://en.mitos.gov.gr/"><img class="logo" src="icons/mitos.jpg" alt="">mitos</a>, the Greek National Registry of Public Services (Εθνικό Μητρώο Διαδικασιών). See <a href="https://github.com/ckaraneen/diavlos">diavlos</a>.</li></ul>
+<p class="desc">Built, alongside one lead developer, and maintained v1 of <a href="https://en.mitos.gov.gr/"><img class="logo" src="icons/mitos.jpg" alt="">mitos</a>, the Greek National Registry of Public Services (Εθνικό Μητρώο Διαδικασιών). See <a href="https://github.com/ckaraneen/diavlos">diavlos</a>.</p>
 </div>
 <div class="entry"><div class="row"><div class="what"><strong><a href="https://www.myrmex-inc.com/"><img class="logo" src="icons/myrmex.jpg" alt="">Myrmex</a> <span class="n">(<a href="https://www.ekathimerini.com/economy/1185079/britains-ocado-buys-out-greek-startup-myrmex/">acquired by</a> <a href="https://www.ocado.com"><img class="logo" src="icons/ocado.jpg" alt="">Ocado</a>)</span></strong></div><div class="date">Sept. 2019 – March 2020</div></div>
 <div class="role">Software Engineer</div>
@@ -181,7 +192,7 @@
 <div class="entry"><div class="row"><div class="what"><strong><a href="https://www.oracle.com/gr/"><img class="logo" src="icons/oracle.jpg" alt="">Oracle</a></strong>, <span class="role">Database Administrator Intern</span></div><div class="date">Oct. 2018 – Nov. 2018</div></div></div>
 <div class="entry"><div class="row"><div class="what"><strong><a href="https://summerofcode.withgoogle.com/"><img class="logo" src="icons/gsoc.jpg" alt="">Google Summer of Code</a><span class="n">,</span> <a href="https://gfoss.eu/"><img class="logo" src="icons/gfoss.jpg" alt="">Open Technologies Alliance</a></strong></div><div class="date">Summer 2018</div></div>
 <div class="role">Software Engineer Intern</div>
-<ul><li>Built a tool that extracts the responsibilities assigned to public administration organizations from Greece’s Official Government Gazette. See <a href="https://github.com/ckaraneen/ggx">ggx</a>.</li></ul>
+<p class="desc">Built a tool that extracts the responsibilities assigned to public administration organizations from Greece’s Official Government Gazette. See <a href="https://github.com/ckaraneen/ggx">ggx</a>.</p>
 </div>
 <div class="entry"><div class="row"><div class="what"><strong><a href="https://olathens.gr/"><img class="logo" src="icons/openlab.png" alt="">Open Lab Athens</a></strong>, <span class="role">Software Engineer Intern</span></div><div class="date">July 2017 – Sept. 2017</div></div></div>
 <div class="entry"><div class="row"><div class="what"><strong><a href="https://www.stealth.gr/"><img class="logo" src="icons/stealth.png" alt="">Stealth Maritime Corporation</a></strong>, <span class="role">System Administration Intern</span></div><div class="date">June 2013 – July 2013</div></div></div>
@@ -234,7 +245,7 @@
 </div>
 </details>
 
-  <footer>Updated December 2026. For the latest CV as a PDF, <a href="https://raw.githubusercontent.com/ckaraneen/cv/master/cv.pdf"><strong>click here</strong></a>.</footer>
+  <footer>Updated December 2026. Latest CV as a PDF: <a href="https://raw.githubusercontent.com/ckaraneen/cv/master/cv.pdf"><strong>standard</strong></a> or <a href="https://raw.githubusercontent.com/ckaraneen/cv/master/cv-nologos.pdf"><strong>plain</strong></a> (no logos).</footer>
 </main>
 <script>
   // Logos / plain switch; the choice is remembered on this device.

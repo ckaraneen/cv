@@ -145,6 +145,10 @@ def conv(s, macros):
             elif cmd == "icon":
                 color, (name,), i = read_args(s, i, 1)
                 out.append(icon_html(name, color))
+            elif cmd == "phonelink":  # phone icon; hover or tap shows the text (not a link)
+                text = html.escape(macros["phonetext"], quote=True)
+                out.append('<span class="tip" tabindex="0" role="note" data-tip="%s" aria-label="%s">%s<span class="alt">%s</span></span>'
+                           % (text, text, icon_html("phone", "Green"), text))
             elif cmd == "color":
                 _, _, i = read_args(s, i, 1)
             elif cmd == "normalfont":  # rest of this group is not bold
@@ -190,7 +194,7 @@ def row(left, date):
 
 def section_html(body, macros):
     out, i = [], 0
-    pat = re.compile(r"\\(cventryone|cventry|cvline|cvbullets|item)\b")
+    pat = re.compile(r"\\(cventryone|cventry|cvline|cvbullets|cvdesc|item)\b")
     open_entry = False
 
     def close():
@@ -219,6 +223,9 @@ def section_html(body, macros):
             close()
             _, (text, date), i = read_args(body, i, 2)
             out.append('<div class="line">%s</div>' % row(conv(text, macros), conv(date, macros)))
+        elif cmd == "cvdesc":
+            _, (text,), i = read_args(body, i, 1)
+            out.append('<p class="desc">%s</p>' % conv(text, macros))
         elif cmd == "cvbullets":
             _, (items,), i = read_args(body, i, 1)
             out.append(bullets(items, macros))
@@ -234,7 +241,8 @@ def section_html(body, macros):
 
 def build():
     tex = strip_comments(open(SRC, encoding="utf-8").read())
-    macros = dict(re.findall(r"\\newcommand\{\\(\w+)\}\{(https?://[^}]*)\}", tex))
+    macros = dict(re.findall(r"\\newcommand\{\\(\w+)\}\{((?:https?://|mailto:)[^}]*)\}", tex))
+    macros["phonetext"] = macro(tex, "phonetext")
     doc = tex[tex.index("\\begin{document}") + len("\\begin{document}"):tex.index("\\end{document}")]
 
     first = doc.index("\\section{")
@@ -277,6 +285,7 @@ def build():
         sections="\n\n".join(sections),
         updated=updated,
         cvurl=cvurl,
+        plainurl=html.escape(macros["plainurl"], quote=True),
         bodyclass="" if LOGOS else "plain",
     )
     with open(OUT, "w", encoding="utf-8") as f:
@@ -338,6 +347,17 @@ TEMPLATE = """<!doctype html>
   #logos[aria-checked="true"] .track {{ background: var(--ink); }}
   #logos[aria-checked="true"] .track::after {{ transform: translateX(.95em); }}
   #logos:focus-visible {{ outline: 2px solid var(--link); outline-offset: 3px; border-radius: 999px; }}
+  .alt {{ display: none; }}
+  body.plain .alt {{ display: inline; }}
+  .tip {{ position: relative; cursor: help; }}
+  body.plain .tip {{ cursor: auto; }}
+  body.plain .tip::after {{ display: none; }}
+  .tip .icon {{ margin-right: 0; }}
+  .tip:hover::after, .tip:focus::after {{
+    content: attr(data-tip); position: absolute; left: 50%; top: 130%; transform: translateX(-50%);
+    white-space: nowrap; background: var(--ink); color: #fff; font-size: .8rem; padding: .1rem .5rem; border-radius: 3px; z-index: 1;
+  }}
+  .desc {{ margin: .15rem 0 0; }}
   .logo {{ height: 1.15em; width: auto; max-width: 4.5em; object-fit: contain; margin-right: .35em; vertical-align: -0.22em; }}
 
   details {{ margin-top: 1.4rem; }}
@@ -398,7 +418,7 @@ TEMPLATE = """<!doctype html>
 
 {sections}
 
-  <footer>Updated {updated}. For the latest CV as a PDF, <a href="{cvurl}"><strong>click here</strong></a>.</footer>
+  <footer>Updated {updated}. Latest CV as a PDF: <a href="{cvurl}"><strong>standard</strong></a> or <a href="{plainurl}"><strong>plain</strong></a> (no logos).</footer>
 </main>
 <script>
   // Logos / plain switch; the choice is remembered on this device.
