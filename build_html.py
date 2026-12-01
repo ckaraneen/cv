@@ -290,6 +290,7 @@ def build():
         sections="\n\n".join(sections),
         updated=updated,
         cvurl=cvurl,
+        plainname=html.escape(title_name, quote=True),
         description=html.escape(DESCRIPTION, quote=True),
         siteurl=html.escape(macros["siteurl"], quote=True),
         initials="".join(w[0] for w in title_name.split()[:2]).upper(),
@@ -314,7 +315,9 @@ TEMPLATE = """<!doctype html>
 <meta property="og:title" content="{title}">
 <meta property="og:description" content="{description}">
 <meta property="og:url" content="{siteurl}">
+<meta property="og:image" content="{siteurl}cv/me.jpeg">
 <meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="{siteurl}cv/me.jpeg">
 <meta name="twitter:title" content="{title}">
 <meta name="twitter:description" content="{description}">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23000'/%3E%3Ctext x='32' y='43' font-family='Georgia,serif' font-size='30' font-weight='700' text-anchor='middle' fill='%23fff'%3E{initials}%3C/text%3E%3C/svg%3E">
@@ -339,6 +342,9 @@ TEMPLATE = """<!doctype html>
   a:hover, a:focus-visible {{ text-decoration: underline; }}
   a.plain, .what > strong a {{ color: inherit; }}
 
+  header {{ display: flex; align-items: center; gap: 1.2rem; }}
+  .id {{ flex: 1; min-width: 0; }}
+  .photo {{ flex: none; width: 5.5rem; height: 5.5rem; border-radius: 50%; object-fit: cover; }}
   header h1 {{ margin: 0; font-size: 1.05rem; line-height: 1.2; font-weight: 400; }}
   header h1 strong {{ font-size: 1.9rem; font-weight: 700; }}
   header ul {{
@@ -348,7 +354,7 @@ TEMPLATE = """<!doctype html>
   header li {{ display: inline-flex; align-items: center; white-space: nowrap; }}
 
   .icon {{ width: 1em; height: 1em; margin-right: .35em; flex: none; vertical-align: -0.125em; }}
-  body.plain .icon, body.plain .logo {{ display: none; }}
+  body.plain .icon, body.plain .logo, body.plain .photo {{ display: none; }}
   .top {{ display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; }}
   .top h1 {{ min-width: 0; }}
   .tools {{ padding-top: .55rem; }}
@@ -416,6 +422,8 @@ TEMPLATE = """<!doctype html>
     body {{ font-size: 16px; }}
     main {{ padding: 1.5rem 1rem 2.5rem; }}
     header h1 strong {{ font-size: 1.6rem; }}
+    header {{ align-items: flex-start; gap: .8rem; }}
+    .photo {{ width: 3.6rem; height: 3.6rem; }}
     .row {{ flex-direction: column; }}
     .date {{ white-space: normal; }}
   }}
@@ -430,6 +438,8 @@ TEMPLATE = """<!doctype html>
 <body class="{bodyclass}">
 <main>
   <header>
+    <img class="photo" src="me.jpeg" alt="Photo of {plainname}" width="460" height="460">
+    <div class="id">
     <div class="top">
       <h1>{name}</h1>
       <div class="tools">
@@ -440,6 +450,7 @@ TEMPLATE = """<!doctype html>
     <ul>
 {links}
     </ul>
+    </div>
   </header>
 
 {sections}

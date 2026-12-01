@@ -16,7 +16,7 @@ cv-plain.pdf: cv.tex
 	$(LATEX) -jobname=cv-plain "\def\nologos{}\input{cv}" >/dev/null && $(LATEX) -jobname=cv-plain "\def\nologos{}\input{cv}" >/dev/null
 	cp build/cv-plain.pdf $@
 
-index.html: cv.tex build_html.py $(wildcard icons/*) $(wildcard icons/fa/*) $(wildcard fonts/*)
+index.html: cv.tex build_html.py me.jpeg $(wildcard icons/*) $(wildcard icons/fa/*) $(wildcard fonts/*)
 	python3 build_html.py
 
 clean:

@@ -10,7 +10,9 @@
 <meta property="og:title" content="CV of Christos Karaneen, Cognitive Science Ph.D. student at NYU.">
 <meta property="og:description" content="CV of Christos Karaneen, Cognitive Science Ph.D. student at NYU.">
 <meta property="og:url" content="https://ckaraneen.github.io/">
+<meta property="og:image" content="https://ckaraneen.github.io/cv/me.jpeg">
 <meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://ckaraneen.github.io/cv/me.jpeg">
 <meta name="twitter:title" content="CV of Christos Karaneen, Cognitive Science Ph.D. student at NYU.">
 <meta name="twitter:description" content="CV of Christos Karaneen, Cognitive Science Ph.D. student at NYU.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23000'/%3E%3Ctext x='32' y='43' font-family='Georgia,serif' font-size='30' font-weight='700' text-anchor='middle' fill='%23fff'%3ECK%3C/text%3E%3C/svg%3E">
@@ -35,6 +37,9 @@
   a:hover, a:focus-visible { text-decoration: underline; }
   a.plain, .what > strong a { color: inherit; }
 
+  header { display: flex; align-items: center; gap: 1.2rem; }
+  .id { flex: 1; min-width: 0; }
+  .photo { flex: none; width: 5.5rem; height: 5.5rem; border-radius: 50%; object-fit: cover; }
   header h1 { margin: 0; font-size: 1.05rem; line-height: 1.2; font-weight: 400; }
   header h1 strong { font-size: 1.9rem; font-weight: 700; }
   header ul {
@@ -44,7 +49,7 @@
   header li { display: inline-flex; align-items: center; white-space: nowrap; }
 
   .icon { width: 1em; height: 1em; margin-right: .35em; flex: none; vertical-align: -0.125em; }
-  body.plain .icon, body.plain .logo { display: none; }
+  body.plain .icon, body.plain .logo, body.plain .photo { display: none; }
   .top { display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; }
   .top h1 { min-width: 0; }
   .tools { padding-top: .55rem; }
@@ -112,6 +117,8 @@
     body { font-size: 16px; }
     main { padding: 1.5rem 1rem 2.5rem; }
     header h1 strong { font-size: 1.6rem; }
+    header { align-items: flex-start; gap: .8rem; }
+    .photo { width: 3.6rem; height: 3.6rem; }
     .row { flex-direction: column; }
     .date { white-space: normal; }
   }
@@ -126,6 +133,8 @@
 <body class="">
 <main>
   <header>
+    <img class="photo" src="me.jpeg" alt="Photo of Christos Karaneen" width="460" height="460">
+    <div class="id">
     <div class="top">
       <h1><strong>Christos Karaneen</strong> (Karageorgiou Kaneen)</h1>
       <div class="tools">
@@ -142,6 +151,7 @@
       <li><img class="logo" src="icons/x_twitter.png" alt=""><a href="https://x.com/ckaraneen">X</a></li>
       <li><img class="logo" src="icons/bluesky.png" alt=""><a href="https://bsky.app/profile/ckaraneen.bsky.social">Bluesky</a></li>
     </ul>
+    </div>
   </header>
 
 <details open>
