@@ -285,6 +285,7 @@ def build():
         sections="\n\n".join(sections),
         updated=updated,
         cvurl=cvurl,
+        dlicon=icon_html("download", "black").replace('class="icon"', 'class="ui-icon"').replace('fill="#111"', 'fill="currentColor"'),
         plainurl=html.escape(macros["plainurl"], quote=True),
         bodyclass="" if LOGOS else "plain",
     )
@@ -331,9 +332,12 @@ TEMPLATE = """<!doctype html>
 
   .icon {{ width: 1em; height: 1em; margin-right: .35em; flex: none; vertical-align: -0.125em; }}
   body.plain .icon, body.plain .logo {{ display: none; }}
-  .top {{ display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: .4rem 1rem; }}
-  .tools {{ display: flex; flex-wrap: wrap; align-items: center; gap: .3rem .9rem; font-size: .9rem; }}
-  .dl {{ white-space: nowrap; }}
+  .top {{ display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; }}
+  .top h1 {{ min-width: 0; }}
+  .tools {{ padding-top: .55rem; }}
+  .tools {{ display: flex; flex: none; align-items: center; gap: .9rem; font-size: .9rem; }}
+  .dl {{ white-space: nowrap; display: inline-flex; align-items: center; }}
+  .ui-icon {{ width: .95em; height: .95em; margin-right: .35em; flex: none; }}
   #logos {{
     flex: none; display: inline-flex; align-items: center; gap: .45rem;
     font: inherit; font-size: .9rem; color: var(--ink); background: none; border: 0; padding: 0; cursor: pointer;
@@ -412,8 +416,8 @@ TEMPLATE = """<!doctype html>
     <div class="top">
       <h1>{name}</h1>
       <div class="tools">
-        <a id="dl" class="dl" href="{cvurl}" data-logos="{cvurl}" data-plain="{plainurl}" download>Download PDF</a>
-        <button id="logos" type="button" role="switch" aria-checked="true" title="Show or hide logos and icons">Logos <span class="track"></span></button>
+        <a id="dl" class="dl" href="{cvurl}" data-logos="{cvurl}" data-plain="{plainurl}" download title="Download the CV as a PDF" aria-label="Download PDF">{dlicon}CV</a>
+        <button id="logos" type="button" role="switch" aria-checked="true" title="Show or hide logos and icons" aria-label="Logos"><span class="track"></span></button>
       </div>
     </div>
     <ul>

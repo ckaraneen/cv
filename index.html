@@ -36,9 +36,12 @@
 
   .icon { width: 1em; height: 1em; margin-right: .35em; flex: none; vertical-align: -0.125em; }
   body.plain .icon, body.plain .logo { display: none; }
-  .top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: .4rem 1rem; }
-  .tools { display: flex; flex-wrap: wrap; align-items: center; gap: .3rem .9rem; font-size: .9rem; }
-  .dl { white-space: nowrap; }
+  .top { display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; }
+  .top h1 { min-width: 0; }
+  .tools { padding-top: .55rem; }
+  .tools { display: flex; flex: none; align-items: center; gap: .9rem; font-size: .9rem; }
+  .dl { white-space: nowrap; display: inline-flex; align-items: center; }
+  .ui-icon { width: .95em; height: .95em; margin-right: .35em; flex: none; }
   #logos {
     flex: none; display: inline-flex; align-items: center; gap: .45rem;
     font: inherit; font-size: .9rem; color: var(--ink); background: none; border: 0; padding: 0; cursor: pointer;
@@ -117,8 +120,8 @@
     <div class="top">
       <h1><a class="plain" href="https://ckaraneen.github.io/cv/cv.pdf"><strong>Christos Karaneen</strong></a> (Karageorgiou Kaneen)</h1>
       <div class="tools">
-        <a id="dl" class="dl" href="https://ckaraneen.github.io/cv/cv.pdf" data-logos="https://ckaraneen.github.io/cv/cv.pdf" data-plain="https://ckaraneen.github.io/cv/cv-plain.pdf" download>Download PDF</a>
-        <button id="logos" type="button" role="switch" aria-checked="true" title="Show or hide logos and icons">Logos <span class="track"></span></button>
+        <a id="dl" class="dl" href="https://ckaraneen.github.io/cv/cv.pdf" data-logos="https://ckaraneen.github.io/cv/cv.pdf" data-plain="https://ckaraneen.github.io/cv/cv-plain.pdf" download title="Download the CV as a PDF" aria-label="Download PDF"><svg class="ui-icon" aria-hidden="true" fill="currentColor" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path d="M288 32c0-17.7-14.3-32-32-32s-32 14.3-32 32l0 242.7-73.4-73.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3l128 128c12.5 12.5 32.8 12.5 45.3 0l128-128c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L288 274.7 288 32zM64 352c-35.3 0-64 28.7-64 64l0 32c0 35.3 28.7 64 64 64l384 0c35.3 0 64-28.7 64-64l0-32c0-35.3-28.7-64-64-64l-101.5 0-45.3 45.3c-25 25-65.5 25-90.5 0L165.5 352 64 352zm368 56a24 24 0 1 1 0 48 24 24 0 1 1 0-48z"/></svg>CV</a>
+        <button id="logos" type="button" role="switch" aria-checked="true" title="Show or hide logos and icons" aria-label="Logos"><span class="track"></span></button>
       </div>
     </div>
     <ul>
@@ -160,7 +163,7 @@
 <p class="desc">Assessed the reproducibility of connectome-constrained circuit models. See <a href="https://doi.org/10.64898/2026.04.18.717873">Karaneen et al., 2026</a>.</p>
 </div>
 <div class="entry"><div class="row"><div class="what"><strong><a href="https://www.arkabanerjeelab.com/"><img class="logo" src="icons/brainwire.png" alt="">Banerjee Lab</a><span class="n">,</span> <a href="https://www.cshl.edu/"><img class="logo" src="icons/cshl.png" alt="">Cold Spring Harbor Laboratory</a></strong></div><div class="date">June 2024 – Nov. 2024</div></div>
-<div class="role">Summer + Fall Research Intern, <a href="https://www.cshl.edu/research/neuroscience/neuroai/">NeuroAI program</a></div>
+<div class="role">Summer &amp; Fall Research Intern, <a href="https://www.cshl.edu/research/neuroscience/neuroai/">NeuroAI program</a></div>
 <p class="desc">Explored how learned behavior evolves into instinct. See <a href="https://raw.githubusercontent.com/ckaraneen/brain-neuroai-workshop-2024/main/poster.pdf">poster</a>.</p>
 </div>
 <div class="entry"><div class="row"><div class="what"><strong><a href="http://kordinglab.com/"><img class="logo" src="icons/kordinglab.jpg" alt="">Kording Lab</a><span class="n">,</span> <a href="https://www.upenn.edu/"><img class="logo" src="icons/upenn.jpg" alt="">University of Pennsylvania</a></strong></div><div class="date">Dec. 2022 – March 2023</div></div>
@@ -207,8 +210,8 @@
 <details open>
 <summary><h2>Preprints &amp; Publications</h2></summary>
 <div class="body">
-<p class="pub"><strong>Christos Karaneen</strong>, Grace W. Lindsay, “<em>Learning mechanisms in a visual search meta-task</em>”, in preparation</p>
 <p class="pub"><strong>Christos Karaneen</strong>, Arkarup Banerjee, “<em>How learning can evolve into instinct</em>”, in preparation</p>
+<p class="pub"><strong>Christos Karaneen</strong>, Grace W. Lindsay, “<em>Learning mechanisms in a visual search meta-task</em>”, in preparation</p>
 <p class="pub"><strong>Christos Karaneen</strong>, Grace W. Lindsay, “<em>Attention Gain as a Learning Mechanism in a Visual Search Meta-Task</em>”, Cognitive Computational Neuroscience (CCN), 2026 (<a href="https://openreview.net/pdf?id=UL8hnsCqxQ">pdf</a>)</p>
 <p class="pub"><strong>Christos Karaneen</strong>, Erik W. Schomburg, Dmitri B. Chklovskii, “<em>Reproducibility and model-selection stability in connectome-constrained circuit modeling</em>”, bioRxiv, 2026 (<a href="https://doi.org/10.64898/2026.04.18.717873">doi</a>)</p>
 <p class="pub"><strong>Christos Karageorgiou Kaneen</strong>, “<em>Meta-learning synaptic plasticity rules to approximate gradient descent</em>”, M.Sc. Thesis, University of Crete, 2024 (<a href="https://elocus.lib.uoc.gr/dlib/0/c/8/metadata-dlib-1713262345-844945-28206.tkl">link</a>)</p>
