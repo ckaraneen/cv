@@ -1,42 +1,40 @@
 \documentclass[letterpaper,11pt]{article}
 
+%-------------------------
+% Logos/icons switch
+%
+%   With logos (default):   pdflatex cv
+%   Without logos:          pdflatex -jobname=cv-nologos "\def\nologos{}\input{cv}"
+%
+% ...or change \logostrue to \logosfalse below.
+\newif\iflogos
+\logostrue
+\ifdefined\nologos\logosfalse\fi
+
 \usepackage[utf8]{inputenc}
-\usepackage[UKenglish]{isodate}
 \usepackage{graphicx}
-\usepackage{scalerel}
 \usepackage{fontawesome5}
 \usepackage{lmodern,textcomp}
 \usepackage[greek,english]{babel}
 \usepackage{alphabeta}
-\usepackage{latexsym}
 \usepackage[empty]{fullpage}
 \usepackage{titlesec}
-\usepackage{marvosym}
-\usepackage{soul}
 \usepackage[dvipsnames]{xcolor}
-\usepackage{verbatim}
+\usepackage{array}
+\usepackage{calc}
 \usepackage{enumitem}
-\usepackage{xcolor}
-\usepackage[hidelinks]{hyperref}
-\hypersetup{
-colorlinks=true,
-linkcolor=magenta,
-filecolor=magenta,      
-urlcolor=cyan,
-pdftitle={[Christos Karaneen]CV},
-pdfpagemode=FullScreen,
-}
-\usepackage{fancyhdr}
-\usepackage[english]{babel}
-\usepackage{tabularx}
-\usepackage{pdfcomment}
+\usepackage{hyperref}
 
-\pagestyle{fancy}
-\fancyhf{} % clear all header and footer fields
-\fancyfoot{}
-\setlength{\footskip}{4.08003pt}
-\renewcommand{\headrulewidth}{0pt}
-\renewcommand{\footrulewidth}{0pt}
+\hypersetup{
+  colorlinks=true,
+  linkcolor=cyan,
+  filecolor=cyan,
+  urlcolor=cyan,
+  pdftitle={Christos Karaneen - CV},
+  pdfauthor={Christos Karaneen},
+}
+
+\pagestyle{empty}
 
 % Adjust margins
 \addtolength{\oddsidemargin}{-0.5in}
@@ -54,10 +52,36 @@ pdfpagemode=FullScreen,
 % Sections formatting
 \titleformat{\section}{
   \vspace{-4pt}\scshape\raggedright\large
-}{}{0em}{}[\color{black}\titlerule \vspace{-5pt}]
+}{}{0em}{}[\color{black}\titlerule]
+\titlespacing*{\section}{0pt}{20pt}{5pt}
 
 %-------------------------
 % Custom commands
+
+% \logo{name}: image icons/name.{png,jpg}, same height everywhere. Wide
+% wordmarks are capped at \logomaxwidth so they don't dominate the line;
+% override per logo with \logo[width]{name}.
+% Prints nothing when logos are off.
+\newcommand{\logoheight}{1.15em}
+\newcommand{\logomaxwidth}{2.8em}
+\newcommand{\logo}[2][\logomaxwidth]{%
+  \iflogos
+    \raisebox{-0.22em}{\includegraphics[height=\logoheight,width=#1,keepaspectratio]{icons/#2}}\hspace{0.3em}%
+  \fi\ignorespaces
+}
+
+% \icon[color]{name}: Font Awesome icon, also controlled by the logos switch.
+\newcommand{\icon}[2][black]{%
+  \iflogos
+    {\small\textcolor{#1}{\faIcon{#2}}}\hspace{0.3em}%
+  \fi\ignorespaces
+}
+\definecolor{scholarblue}{HTML}{4285F4}
+
+% Where the latest PDF of this CV lives.
+\newcommand{\cvurl}{https://raw.githubusercontent.com/ckaraneen/cv/master/cv.pdf}
+
+\newcommand{\sep}{\hspace{1.1em}}
 
 \newcommand\blfootnote[1]{%
   \begingroup
@@ -66,34 +90,45 @@ pdfpagemode=FullScreen,
   \endgroup
 }
 
-\newcommand{\resumeItem}[2]{
-  \item\small{
-    \textbf{#1}{: #2 \vspace{-2pt}}
-  }
+% Lists have no bullets or numbers. Dates sit right-aligned on the first line.
+\newenvironment{cvlist}
+  {\begin{itemize}[leftmargin=0.12in,label={},labelwidth=0pt,labelsep=0pt,itemsep=5pt,parsep=0pt,topsep=2pt,partopsep=0pt]}
+  {\end{itemize}}
+
+% \cventry{place}{dates}{role}, optionally followed by \cvdesc lines.
+\newcommand{\cventry}[3]{%
+  \item
+    \begin{tabular*}{\linewidth}[t]{@{}l@{\extracolsep{\fill}}r@{}}
+      {\hypersetup{urlcolor=black}\textbf{#1}} & \textit{\small #2} \\
+      \textit{\small #3} & \\
+    \end{tabular*}\vspace{-4pt}%
+  \global\firstdesctrue
 }
-
-\newcommand{\resumeSubheading}[4]{
-  \vspace{-1pt}\item
-    \begin{tabular*}{0.97\textwidth}[t]{l@{\extracolsep{\fill}}r}
-      \textbf{#1} & #2 \\
-      \textit{\small#3} & \textit{\small #4} \\
-    \end{tabular*}\vspace{-5pt}
+\newif\iffirstdesc
+% \cventryone{place}{role}{dates}: a one-line entry with no description.
+\newcommand{\cventryone}[3]{%
+  \item
+    \begin{tabular*}{\linewidth}[t]{@{}l@{\extracolsep{\fill}}r@{}}
+      {\hypersetup{urlcolor=black}\textbf{#1}}, \textit{\small #2} & \textit{\small #3} \\
+    \end{tabular*}\vspace{-4pt}%
 }
-
-\newcommand{\resumeSubSubheading}[2]{
-    \begin{tabular*}{0.97\textwidth}{l@{\extracolsep{\fill}}r}
-      \textit{\small#1} & \textit{\small #2} \\
-    \end{tabular*}\vspace{-5pt}
+% \blacklink{url}{text}: a link that keeps the text colour (used for names).
+\newcommand{\blacklink}[2]{{\hypersetup{urlcolor=black}\href{#1}{#2}}}
+% \cvbullets{\item ... \item ...}: bulleted description lines under an entry.
+\newcommand{\cvbullets}[1]{%
+  \par\nopagebreak\vspace{4pt}%
+  \begin{itemize}[label=\textbullet,leftmargin=1.1em,labelsep=0.4em,itemsep=0pt,parsep=0pt,topsep=0pt,partopsep=0pt]#1\end{itemize}%
 }
+\newcommand{\cvdesc}[1]{\par\nopagebreak\iffirstdesc\vspace{4pt}\global\firstdescfalse\fi #1}
 
-\newcommand{\resumeSubItem}[2]{\resumeItem{#1}{#2}\vspace{-4pt}}
-
-\renewcommand{\labelitemii}{$\circ$}
-
-\newcommand{\resumeSubHeadingListStart}{\begin{itemize}[leftmargin=*]}
-\newcommand{\resumeSubHeadingListEnd}{\end{itemize}}
-\newcommand{\resumeItemListStart}{\begin{itemize}}
-\newcommand{\resumeItemListEnd}{\end{itemize}\vspace{-5pt}}
+% \cvline{text}{dates}: one entry whose text may wrap; dates on the right.
+% Optional argument: fraction of the line given to the text (default 0.78).
+\newcommand{\cvline}[3][0.78]{%
+  \item
+    \begin{tabular*}{\linewidth}[t]{@{}>{\raggedright\hangindent=1.2em\hangafter=1\arraybackslash}p{#1\linewidth}@{\extracolsep{\fill}}r@{}}
+      #2 & \textit{\small #3} \\
+    \end{tabular*}\vspace{-4pt}%
+}
 
 %-------------------------------------------
 %%%%%%  CV STARTS HERE  %%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -102,173 +137,210 @@ pdfpagemode=FullScreen,
 \begin{document}
 
 %----------HEADING-----------------
-\begin{tabular*}{\textwidth}{l@{\extracolsep{\fill}}r}
-  \textbf{\Large \href{https://raw.githubusercontent.com/ckaraneen/cv/master/cv.pdf}{\color{black}{Christos Karaneen}}} (Karageorgiou Kaneen) \\
-  \textit{\color{black}{Neuroscience \& AI Researcher, Software Engineer}} &
-  \href{mailto:ckaraneen@gmail.com}{\raisebox{-0.1em}{\textcolor{YellowOrange}{\small{\faIcon{envelope}}}} ckaraneen@gmail.com}\\
-  \href{https://www.github.com/ckaraneen}{{\textcolor{black}{\small{\faIcon{github}}}} github.com/ckaraneen} & \small{(\textit{email me for} \textcolor{Green}{\small{\faIcon{phone}}})} \\
-  \href{https://www.linkedin.com/in/ckaraneen/}{linked\raisebox{-0.05em}{\textcolor{RoyalBlue}{\small{\faIcon{linkedin}}}}.com/in/ckaraneen} \\
-  \href{https://x.com/ckaraneen}{\raisebox{-0.1em}{\textcolor{Cyan}{\includegraphics[height=1em]{icons/x_twitter.png}}}.com/ckaraneen} \\
-  
-\end{tabular*}
+{\blacklink{\cvurl}{\textbf{\Large Christos Karaneen}} (Karageorgiou Kaneen)}
+
+\vspace{3pt}
+{\small
+  \icon[YellowOrange]{envelope}\href{mailto:ckaraneen@gmail.com}{Email}\sep
+  \icon[Green]{phone}Phone on request\sep
+  \icon[scholarblue]{graduation-cap}\href{https://scholar.google.com/citations?hl=en\&user=7k2zzicAAAAJ}{Google Scholar}\sep
+  \icon{github}\href{https://www.github.com/ckaraneen}{GitHub}\sep
+  \icon[RoyalBlue]{linkedin}\href{https://www.linkedin.com/in/ckaraneen/}{LinkedIn}\sep
+  \logo{x_twitter}\href{https://x.com/ckaraneen}{X}\sep
+  \logo{bluesky}\href{https://bsky.app/profile/ckaraneen.bsky.social}{Bluesky}}
 
 
 %-----------EDUCATION-----------------
 \section{Education}
-\resumeSubHeadingListStart
-\resumeSubheading
-      {\href{https://www.nyu.edu/}{\raisebox{-0.3em}{\includegraphics[height=1.3em]{icons/nyu.png}} New York University} \label{NYUPhDMarker}}{\href{https://en.wikipedia.org/wiki/Greenwich_Village}{New York City, USA}}
-      {\href{https://as.nyu.edu/departments/psychology/graduate/phd-cognition-perception.html}{\color{black}{Ph.D., Cognitive Science, Department of Psychology}}}{Sept. 2025 - present}
-\resumeSubheading
-      {\href{https://www.uoc.gr/en/home/}{\raisebox{-0.3em}{\includegraphics[height=1.4em]{icons/uoc.jpg}} University of Crete}}{\href{https://en.wikipedia.org/wiki/Heraklion}{Heraklion, GR}}
-      {\href{https://www.neurosciences.med.uoc.gr/index.php/en}{\color{black}{M.Sc., Neuroscience, School of Medicine}}}{Oct. 2021 - Feb. 2024}
-\resumeSubheading
-      {\href{https://www.tuc.gr/en/home}{\raisebox{-0.2em}{\includegraphics[height=1.4em]{icons/tuc.jpg}} Technical University of Crete} \label{TUCMarker}}{\href{https://en.wikipedia.org/wiki/Chania}{Chania, GR}}
-      {\href{https://www.ece.tuc.gr/en/home}{\color{black}{M.Eng., School of Electrical \& Computer Engineering}}}{Sept. 2014 - Dec. 2019}
-\resumeSubHeadingListEnd
+\begin{cvlist}
+  \cventry
+    {\href{https://www.nyu.edu/}{\logo{nyu}New York University}}
+    {Sept. 2025 -- present}
+    {\href{https://as.nyu.edu/departments/psychology/graduate/phd-cognition-perception.html}{\color{black}{Ph.D., Cognitive Science, Department of Psychology}}}
+  \cventry
+    {\href{https://www.uoc.gr/en/home/}{\logo{uoc}University of Crete}}
+    {Oct. 2021 -- Feb. 2024}
+    {\href{https://www.neurosciences.med.uoc.gr/index.php/en}{\color{black}{M.Sc., Neuroscience, School of Medicine}}}
+  \cventry
+    {\href{https://www.tuc.gr/en/home}{\logo{tuc}Technical University of Crete}}
+    {Sept. 2014 -- Dec. 2019}
+    {\href{https://www.ece.tuc.gr/en/home}{\color{black}{M.Eng., School of Electrical \& Computer Engineering}}}
+\end{cvlist}
 
 %-----------RESEARCH EXPERIENCE-----------------
 \section{Research Experience}
-  \resumeSubHeadingListStart
-    \resumeSubheading
-      {\href{https://neural-circuits-and-algorithms.github.io/}{\raisebox{-0.3em}{\includegraphics[height=2.0em]{icons/dddc.png}} Chklovskii Lab}, \href{https://www.simonsfoundation.org/flatiron/center-for-computational-neuroscience/}{\raisebox{-0.2em}{\includegraphics[height=1.1em]{icons/flatiron.png}} Flatiron Institute} \label{ChklovskiiLabMarker}}{\href{https://en.wikipedia.org/wiki/Flatiron_District}{New York City, USA}}
-      {Neuroscience \& AI Researcher (\href{https://apply.interfolio.com/159680}{Summer Research Intern})}{May 2025 - Aug. 2025}
-      \newline Assessed the reproducibility of connectome-constrained circuit models. See \hyperref[KaraneenEtAl2026Marker]{Karaneen et al., 2026}.
-    \resumeSubheading
-      {\href{https://www.arkabanerjeelab.com/}{\raisebox{-0.3em}{\includegraphics[height=1.5em]{icons/brainwire.png}} Banerjee Lab}, \href{https://www.cshl.edu/}{\raisebox{-0.3em}{\includegraphics[height=1.5em]{icons/cshl.png}} Cold Spring Harbor Laboratory} \label{BanerjeeLabMarker}}{\href{https://en.wikipedia.org/wiki/Cold_Spring_Harbor,_New_York}{Cold Spring Harbor, USA}}
-      {Neuroscience \& AI Researcher (\hyperref[CSHLNeuroAIResearchInternFundingMarker]{NeuroAI Research Intern})}{June 2024 - Nov. 2024}
-      \newline Explored how learned behavior evolves into instinct. See \hyperref[BrainNeuroAIWorkshop2024PosterMarker]{poster}.
-    \resumeSubheading
-      {\href{http://kordinglab.com/}{\raisebox{-0.2em}{\includegraphics[height=1em]{icons/kordinglab.jpg}} Kording Lab}, \href{https://www.upenn.edu/}{\raisebox{-0.3em}{\includegraphics[height=1.5em]{icons/upenn.jpg}} University of Pennsylvania} \label{KordingLabMarker}}{\href{https://en.wikipedia.org/wiki/Philadelphia}{Philadelphia, USA}}
-      {Neuroscience \& AI Researcher (\hyperref[UPennVisitingScholarFundingMarker]{Visiting Scholar})}{Dec. 2022 - March 2023}
-      \newline Investigated how meta-learning synaptic plasticity rules can best approximate gradient descent. \newline See \hyperref[MLSS2024PosterMarker]{poster} and \hyperref[NeuroscienceMScThesisMarker]{thesis}.
-    \resumeSubheading
-      {\href{https://dendrites.gr/}{\raisebox{-0.2em}{\includegraphics[height=1em]{icons/poirazilab.jpg}} Poirazi Lab}, \href{https://www.imbb.forth.gr/en/}{\raisebox{-0.2em}{\includegraphics[height=1em]{icons/imbb.jpg}} IMBB-FoRTH} \label{PoiraziLabMarker}}{\href{https://en.wikipedia.org/wiki/Heraklion}{Heraklion, GR}}
-      {Neuroscience \& AI Researcher (Intern, \hyperref[IMBBFoRTHFellowshipMarker]{M.Sc. Fellow})}{July 2022 - April 2024}
-      \begin{itemize}
-        \setlength\itemsep{-0.3em}
-        \item Examined the computational properties of dendrites. See \href{https://github.com/ckaraneen/nobrianer/blob/main/nobrianer.ipynb}{nobrianer}.
-        \item Continued the work I started at the \hyperref[KordingLabMarker]{Kording Lab}. See \hyperref[MLSS2024PosterMarker]{poster} and \hyperref[NeuroscienceMScThesisMarker]{thesis}.
-      \end{itemize}
-    \resumeSubHeadingListEnd
-%-----------INDUSTRY WORK EXPERIENCE-----------------
-\section{Industry Work Experience}
-  \resumeSubHeadingListStart
-    \resumeSubheading
-      {\href{https://mist.io/}{\raisebox{-0.2em}{\includegraphics[height=1em]{icons/mistio.jpg}} mist.io} \normalfont \small{(}\small{\href{https://www.ekathimerini.com/economy/1222675/us-firms-buying-greek-startups/}{\textcolor{gray}{acquired by }}\href{https://www.dell.com/}{\textcolor{cyan}{\raisebox{-0.2em}{\includegraphics[height=1em]{icons/dell.jpg}} Dell}})}}{Remote}
-      {Software \& Infrastructure Engineer}{April 2021 - July 2022}
-      \resumeItemListStart
-        \resumeItem{Platform features and issues}
-        {Developed features and addressed issues having to do with machines, stacks, networks, scripts and other resources managed by the platform within the \textit{api} and \textit{tests} submodules of both community and enterprise editions. See \href{https://github.com/mistio/mist.api/commits?author=ckarageorgkaneen@gmail.com}{my contributions on mist-ce}.}
-        \resumeItem{Third-party company tests}
-        {Outlined and implemented the API and functional tests of a distributed micro-services client project for \href{https://www.juniper.net/}{\raisebox{-0.3em}{\includegraphics[height=1.2em]{icons/juniper.jpg}}}}
-      \resumeItemListEnd
-    \resumeSubheading
-      {\href{https://grnet.gr/en/}{\raisebox{-0.2em}{\includegraphics[height=1em]{icons/grnet.jpg}} Greek Research \& Technology Network}}{Remote}
-      {Software Engineer \& Maintainer}{May 2020 - April 2021}
-      \newline Contributed to reducing Greece's public sector bureaucracy: built, alongside one lead developer, and maintained the v1 of \href{https://en.mitos.gov.gr/}{\raisebox{-0.2em}{\includegraphics[height=1em]{icons/mitos.jpg}} mitos}: the Greek National Registry of Public Services (Εθνικό Μητρώο Διαδικασιών). See \href{https://github.com/ckaraneen/diavlos}{diavlos}.
-    \resumeSubheading
-      {\href{https://www.myrmex-inc.com/}{\raisebox{-0.2em}{\includegraphics[height=1em]{icons/myrmex.jpg}} Myrmex} \normalfont \small{(}\small{\href{https://www.ekathimerini.com/economy/1185079/britains-ocado-buys-out-greek-startup-myrmex/}{\textcolor{gray}{acquired by }}\href{https://www.ocado.com}{\textcolor{violet}{\raisebox{-0.2em}{\includegraphics[height=1em]{icons/ocado.jpg}} Ocado}})}}{\href{https://en.wikipedia.org/wiki/Athens}{Athens, GR}}
-      {Software Engineer}{Sept. 2019 - March 2020}
-      \resumeItemListStart
-        \resumeItem{Power-monitoring application}
-        {Created a GUI that displays in real time the battery state of each robot.}
-        \resumeItem{gRPC clients}
-        {Ported gRPC client proxies for the APIs of two key system components.}
-        \resumeItem{Bug-reporting tool}
-        {Implemented a bug-reporting tool that automatically gathers diagnostics whenever a bug or issue arises, decreasing the time required to collect data from more than 20 min. down to 15 sec.}
-      \resumeItemListEnd
-  \resumeSubHeadingListEnd
-%-----------ENGINEERING INTERNSHIP Experience-----------------
-\section{Engineering Internship Experience}
-  \resumeSubHeadingListStart
-    \resumeSubheading
-      {\href{https://www.projekte.hu-berlin.de/en/larkum}{\raisebox{-0.2em}{\includegraphics[height=1em]{icons/huberlin.jpg}} Larkum Lab}, \href{https://www.hu-berlin.de}{Humboldt University of Berlin}}{Remote}
-      {Software \& Hardware Engineer}{Jan. 2021 - Aug. 2021}
-      \newline Implemented a prototype of an experimental neuroscience protocol for the Larkum and Kremkow labs. This work was based on \hyperref[PoiraziLabVolMarker]{my previous work}. See \href{https://github.com/ckaraneen/airtrack}{\raisebox{-0.3em}{\includegraphics[height=1.4em]{icons/airtrack.jpg}} airtrack}.
-    \resumeSubheading
-      {\hyperref[TUCMarker]{Technical University of Crete}}{\href{https://en.wikipedia.org/wiki/Chania}{Chania, GR}}
-      {Network Administrator}{Nov. 2018 - June 2019}
-      \begin{itemize}
-          \setlength\itemsep{-0.3em}
-          \item Learned to do system and network administration tasks (secured network printers, etc.)
-          \item Read the \href{https://www.admin.com/}{\raisebox{-0.3em}{\includegraphics[height=1.6em]{icons/ulsah.jpg}} \textit{UNIX and Linux System Administration Handbook}}.
-      \end{itemize}
-    \resumeSubheading
-      {\href{https://www.oracle.com/gr/}{\raisebox{-0.2em}{\includegraphics[height=1em]{icons/oracle.jpg}} Oracle}}{\href{https://en.wikipedia.org/wiki/Athens}{Athens, GR}}
-      {Database Administrator}{Oct. 2018 - Nov. 2018}
-      \begin{itemize}
-          \setlength\itemsep{-0.3em}
-          \item Familiarized myself with Oracle DB 12c internals by doing day-to-day DBA tasks.
-          \item Brushed up my SQL skills.
-      \end{itemize}
-     \resumeSubheading
-      {\href{https://summerofcode.withgoogle.com/}{\raisebox{-0.2em}{\includegraphics[height=1em]{icons/gsoc.jpg}} Google Summer of Code}, \href{https://gfoss.eu/}{\raisebox{-0.2em}{\includegraphics[height=1em]{icons/gfoss.jpg}}Open Technologies Alliance}}{\href{https://en.wikipedia.org/wiki/Athens}{Athens, GR}}
-      {Software Engineer}{Summer 2018}
-      \newline Implemented a tool that extracts Responsibilities assigned to Public Administration Organizations from Greece's Official Government Gazette documents. See \href{https://github.com/ckaraneen/ggx}{ggx}.
-    \resumeSubheading
-      {\href{https://olathens.gr/}{\raisebox{-0.2em}{\includegraphics[height=1.3em]{icons/openlab.png}} Open Lab Athens}}{\href{https://en.wikipedia.org/wiki/Athens}{Athens, GR}}
-      {Software Engineer}{July 2017 - Sept. 2017}
-      \begin{itemize}
-          \setlength\itemsep{-0.3em}
-          \item Debugged the beta version of the \href{https://irismsg.io/}{\raisebox{-0.1em}{\includegraphics[height=1em]{icons/iris.jpg}} \textit{Iris SMS}} Android app.
-          \item Made a GUI for getting stats and syncing form data from a smart pen (\href{https://neosmartpen.com/product-n2/}{\raisebox{-0.2em}{\includegraphics[height=1em]{icons/neon2.jpg}} Neo N2}).
-      \end{itemize}
-    \resumeSubHeadingListEnd
-    
-%-----------VOLUNTEER EXPERIENCE-----------------
-\section{Volunteer Experience}
-  \resumeSubHeadingListStart
-    \label{PoiraziLabVolMarker}
-    \resumeSubheading
-      {\hyperref[PoiraziLabMarker]{Poirazi Lab}}{Remote}
-      {Software Engineer}{July 2020 - May 2021}
-      \newline Volunteered on \href{https://pybpod.github.io/}{\raisebox{-0.2em}{\includegraphics[height=1em]{icons/bpod.jpg}} PyBpod}, a programming interface for the Bpod: a system for precise measurement of small animal behavior.
-      \begin{itemize}
-        \setlength\itemsep{-0.3em}
-        \item Implemented emulator functionality for the Bpod device. See my contributions to the \href{https://github.com/ckaraneen/pybpod}{pybpod submodules}.
-        \item Created v1 of the 2AFC experimental neuroscience protocol. See \href{https://github.com/ckaraneen/mouse2afc}{mouse2afc}.
-      \end{itemize}
-    \resumeSubHeadingListEnd
+\begin{cvlist}
+  \cventry
+    {\href{https://lindsay-lab.github.io/}{\logo{lindsaylab}Lindsay Lab}\textnormal{,} \href{https://www.nyu.edu/}{New York University}}
+    {Sept. 2025 -- present}
+    {Graduate Researcher}
+    % TODO: once the CCN poster PDF is on GitHub, change the next line to
+    % "... See \href{<poster url>}{poster}."
+    \cvbullets{
+      \item Modeling how attention contributes to learning to learn and generalization. See \href{https://openreview.net/pdf?id=UL8hnsCqxQ}{abstract}.
+    }
+  \cventry
+    {\href{https://neural-circuits-and-algorithms.github.io/}{\logo{dddc}Chklovskii Lab}\textnormal{,} \href{https://www.simonsfoundation.org/flatiron/center-for-computational-neuroscience/}{\logo[4em]{flatiron}Flatiron Institute}}
+    {May 2025 -- Aug. 2025}
+    {\href{https://apply.interfolio.com/159680}{\color{black}{Summer Research Intern}}, Center for Computational Neuroscience}
+    \cvbullets{\item Assessed the reproducibility of connectome-constrained circuit models. See \href{https://doi.org/10.64898/2026.04.18.717873}{Karaneen et al., 2026}.}
+  \cventry
+    {\href{https://www.arkabanerjeelab.com/}{\logo{brainwire}Banerjee Lab}\textnormal{,} \href{https://www.cshl.edu/}{\logo{cshl}Cold Spring Harbor Laboratory}}
+    {June 2024 -- Nov. 2024}
+    {Summer + Fall Research Intern, \href{https://www.cshl.edu/research/neuroscience/neuroai/}{NeuroAI program}}
+    \cvbullets{
+      \item Explored how learned behavior evolves into instinct. See \href{https://raw.githubusercontent.com/ckaraneen/brain-neuroai-workshop-2024/main/poster.pdf}{poster}.
+    }
+  \cventry
+    {\href{http://kordinglab.com/}{\logo{kordinglab}Kording Lab}\textnormal{,} \href{https://www.upenn.edu/}{\logo{upenn}University of Pennsylvania}}
+    {Dec. 2022 -- March 2023}
+    {Visiting Research Scholar}
+    \cvbullets{\item Investigated how meta-learning synaptic plasticity rules can best approximate gradient descent.}
+  \cventry
+    {\href{https://dendrites.gr/}{\logo{poirazilab}Poirazi Lab}\textnormal{,} \href{https://www.imbb.forth.gr/en/}{\logo{imbb}IMBB-FoRTH}}
+    {July 2022 -- April 2024}
+    {Research Intern \& M.Sc. Fellow}
+    \cvbullets{
+      \item Examined the computational properties of dendrites. See \href{https://github.com/ckaraneen/nobrianer/blob/main/nobrianer.ipynb}{nobrianer}.
+      \item Continued the meta-learning work I started at the Kording Lab. See \href{https://raw.githubusercontent.com/ckaraneen/mlss2024/main/poster.pdf}{poster} and \href{https://elocus.lib.uoc.gr/dlib/0/c/8/metadata-dlib-1713262345-844945-28206.tkl}{thesis}.
+    }
+\end{cvlist}
 
-%-----------SUPERVISOR EXPERIENCE-----------------
-\section{Supervisor Experience}
-  \begin{itemize}
-    \item \textit{\href{https://www.linkedin.com/in/henry-flynn/}{Henry J. Flynn}} @ \hyperref[PoiraziLabMarker]{Poirazi Lab}, \textit{April -- Aug. 2023}: \href{https://drexel.edu/}{{\raisebox{-0.2em}{\includegraphics[height=1em]{icons/drexel.jpg}}} Drexel University} student who under my supervision built upon my \hyperref[PoiraziLabVolMarker]{volunteer contribution} and improved the \href{https://github.com/Poirazi-Lab/mouse2afc}{Mouse2AFC protocol}.
-  \end{itemize}
+%-----------ENGINEERING EXPERIENCE-----------------
+\section{Engineering Experience}
+\begin{cvlist}
+  \cventry
+    {\href{https://mist.io/}{\logo{mistio}mist.io} \normalfont\small(\href{https://www.ekathimerini.com/economy/1222675/us-firms-buying-greek-startups/}{acquired by} \href{https://www.dell.com/}{\logo{dell}Dell})}
+    {April 2021 -- July 2022}
+    {Software \& Systems Engineer}
+    \cvbullets{
+      \item Developed features and fixed issues in the \textit{api} and \textit{tests} submodules of both editions. See \href{https://github.com/mistio/mist.api/commits?author=ckarageorgkaneen@gmail.com}{contributions}.
+      \item Wrote the API and functional tests of a distributed micro-services project for \href{https://www.juniper.net/}{\logo{juniper}Juniper Networks}.
+    }
+  \cventry
+    {\href{https://grnet.gr/en/}{\logo{grnet}Greek Research \& Technology Network}}
+    {May 2020 -- April 2021}
+    {Software \& Systems Engineer}
+    \cvbullets{\item Built, alongside one lead developer, and maintained v1 of \href{https://en.mitos.gov.gr/}{\logo{mitos}mitos}, the Greek National Registry of Public Services (Εθνικό Μητρώο Διαδικασιών). See \href{https://github.com/ckaraneen/diavlos}{diavlos}.}
+  \cventry
+    {\href{https://www.myrmex-inc.com/}{\logo{myrmex}Myrmex} \normalfont\small(\href{https://www.ekathimerini.com/economy/1185079/britains-ocado-buys-out-greek-startup-myrmex/}{acquired by} \href{https://www.ocado.com}{\logo{ocado}Ocado})}
+    {Sept. 2019 -- March 2020}
+    {Software Engineer}
+    \cvbullets{
+      \item Built a bug-reporting tool that auto-gathers diagnostics, cutting collection time from 20+ min. to 15 sec.
+      \item Created a real-time robot battery-state GUI; ported gRPC client proxies for two key system components.
+    }
+  \cventry
+    {\href{https://www.projekte.hu-berlin.de/en/larkum}{\logo{huberlin}Larkum Lab}\textnormal{,} \href{https://www.hu-berlin.de}{Humboldt University of Berlin} \textnormal{\&} \href{https://dendrites.gr/}{Poirazi Lab}}
+    {July 2020 -- Aug. 2021}
+    {Software \& Hardware Engineer}
+    \cvbullets{
+      \item Added a device emulator to \href{https://pybpod.github.io/}{\logo{bpod}PyBpod}, a programming interface for the Bpod behavior-measurement system (see my \href{https://github.com/ckaraneen/pybpod}{pybpod contributions}), and created v1 of the 2AFC experimental protocol (see \href{https://github.com/ckaraneen/mouse2afc}{mouse2afc}).
+      \item Prototyped a neuroscience protocol for the Larkum and Kremkow labs on PyBpod. See \href{https://github.com/ckaraneen/airtrack}{\logo{airtrack}airtrack}.
+    }
+  \cventryone
+    {\href{https://www.tuc.gr/en/home}{Technical University of Crete}}
+    {Network Administrator Intern}
+    {Nov. 2018 -- June 2019}
+  \cventryone
+    {\href{https://www.oracle.com/gr/}{\logo{oracle}Oracle}}
+    {Database Administrator Intern}
+    {Oct. 2018 -- Nov. 2018}
+  \cventry
+    {\href{https://summerofcode.withgoogle.com/}{\logo{gsoc}Google Summer of Code}\textnormal{,} \href{https://gfoss.eu/}{\logo{gfoss}Open Technologies Alliance}}
+    {Summer 2018}
+    {Software Engineer Intern}
+    \cvbullets{\item Built a tool that extracts the responsibilities assigned to public administration organizations from Greece's Official Government Gazette. See \href{https://github.com/ckaraneen/ggx}{ggx}.}
+  \cventryone
+    {\href{https://olathens.gr/}{\logo{openlab}Open Lab Athens}}
+    {Software Engineer Intern}
+    {July 2017 -- Sept. 2017}
+  \cventryone
+    {\href{https://www.stealth.gr/}{\logo{stealth}Stealth Maritime Corporation}}
+    {System Administration Intern}
+    {June 2013 -- July 2013}
+\end{cvlist}
+
+%-----------PREPRINTS & PUBLICATIONS-----------------
+\section{Preprints \& Publications}
+\begin{itemize}[label={},labelwidth=0pt,labelsep=0pt,leftmargin=0.12in+1.2em,itemindent=-1.2em,itemsep=1pt,topsep=2pt,partopsep=0pt]
+% TODO: replace "in preparation" with the preprint links once they are out.
+\item \textbf{Christos Karaneen}, Grace W. Lindsay, ``\textit{Learning mechanisms in a visual search meta-task}'', in preparation
+\item \textbf{Christos Karaneen}, Arkarup Banerjee, ``\textit{How learning can evolve into instinct}'', in preparation
+\item \textbf{Christos Karaneen}, Grace W. Lindsay, ``\textit{Attention Gain as a Learning Mechanism in a Visual Search Meta-Task}'', Cognitive Computational Neuroscience (CCN), 2026 (\href{https://openreview.net/pdf?id=UL8hnsCqxQ}{pdf})
+\item \textbf{Christos Karaneen}, Erik W. Schomburg, Dmitri B. Chklovskii, ``\textit{Reproducibility and model-selection stability in connectome-constrained circuit modeling}'', bioRxiv, 2026 (\href{https://doi.org/10.64898/2026.04.18.717873}{doi})
+\item \textbf{Christos Karageorgiou Kaneen}, ``\textit{Meta-learning synaptic plasticity rules to approximate gradient descent}'', M.Sc. Thesis, University of Crete, 2024 (\href{https://elocus.lib.uoc.gr/dlib/0/c/8/metadata-dlib-1713262345-844945-28206.tkl}{link})
+\item \textbf{Christos Karageorgiou Kaneen}, E.G.M. Petrakis, ``\textit{Towards evaluating GDPR compliance in IoT applications}'', Procedia Computer Science, Volume 176, 2020, Pages 2989--2998 (\href{https://doi.org/10.1016/j.procs.2020.09.204}{doi})
+\item \textbf{Christos Karageorgiou Kaneen}, ``\textit{Methodology for designing GDPR compliant IoT applications}'', M.Eng. Thesis, Technical University of Crete, 2019 (\href{https://doi.org/10.26233/heallink.tuc.84151}{doi})
+\end{itemize}
+
+%-----------MEETINGS-----------------
+\section{Meetings}
+\begin{cvlist}
+  % TODO: once the poster PDF is on GitHub, add ", \href{<poster url>}{\textbf{poster}}" after the abstract link.
+  \cvline[0.9]
+    {\blacklink{https://2026.ccneuro.org/}{\logo{ccn}\textit{Cognitive Computational Neuroscience (CCN) 2026\nocorr}}. \href{https://openreview.net/pdf?id=UL8hnsCqxQ}{\textbf{Abstract}}}
+    {Aug. 2026}
+  \cvline[0.9]
+    {\blacklink{https://events.brown.edu/brain-science/event/334830-2026-computational-modeling-workshop-challenge}{\logo{carney}\textit{Computational Modeling Workshop 2026}}}
+    {July 2026}
+  \cvline[0.9]
+    {\blacklink{https://jtnworkshop2025.flatironinstitute.org/}{\logo{jtn}\textit{Junior Theoretical Neuroscientist (JTN) Workshop 2025}}}
+    {July 2025}
+  \cvline[0.9]
+    {\blacklink{https://sandworkshop.github.io/}{\logo{sand}\textit{Statistical Analysis of Neural Data (SAND) Workshop 2025}}}
+    {June 2025}
+  \cvline[0.9]
+    {\blacklink{https://n4solutionsllc.com/brainneuroai/}{\logo{brain_neuroai_workshop}\textit{BRAIN NeuroAI Workshop 2024\nocorr}}. \href{https://raw.githubusercontent.com/ckaraneen/brain-neuroai-workshop-2024/main/poster.pdf}{\textbf{Poster}}}
+    {Nov. 2024}
+  \cvline[0.9]
+    {\blacklink{https://meetings.cshl.edu/meetings.aspx?meet=NAISYS\&year=24}{\logo{naisys}\textit{NAISys: From Neuroscience to Artificial Intelligence 2024}}}
+    {Sept. 2024}
+  \cvline[0.9]
+    {\blacklink{https://groups.oist.jp/mlss}{\logo{mlss}\textit{Machine Learning Summer School 2024\nocorr}}. \href{https://raw.githubusercontent.com/ckaraneen/mlss2024/main/poster.pdf}{\textbf{Poster}}}
+    {March 2024}
+\end{cvlist}
 
 %-----------AWARDS, FELLOWSHIPS & FUNDING-----------------
 \section{Awards, Fellowships \& Funding}
-\begin{itemize}
-    \setlength\itemsep{-0.3em}
-      \item \textit{\href{https://gsas.nyu.edu/admissions/financial-aid/graduate-school-fellowships-and-assistantships.html}{Henry M. MacCracken Fellowship}} (\textit{Sept. 2025 -- present}, \hyperref[NYUPhDMarker]{NYU Ph.D.}): \$36,050/year
-      \item \textit{\hyperref[BrainNeuroAIWorkshop2024PosterMarker]{BRAIN NeuroAI Early-Career Scholar}}, NIH/DARPA \textbf{honorarium} (\textit{Nov. 12 -- 13, 2024}): \$400
-      \item \textit{\href{https://www.cshl.edu/research/neuroscience/neuroai/}{CSHL NeuroAI Program}} \textbf{funding} (\textit{June -- Nov. 2024}, \hyperref[BanerjeeLabMarker]{Banerjee Lab})\label{CSHLNeuroAIResearchInternFundingMarker}: \$40,000
-      \item \textit{\href{https://erasmus-plus.ec.europa.eu/opportunities/opportunities-for-individuals/students/traineeships-abroad-for-students}{Erasmus+}}/\href{https://www.iky.gr/en/discover-erasmus}{IKY} \textbf{funding} (\textit{June -- Aug. 2024}, \hyperref[BanerjeeLabMarker]{CSHL travel \& stay}): 3,600\euro
-      \item \textit{IMBB-FoRTH} MSc \textbf{fellowships} (\textit{July 2023 -- April 2024}, \hyperref[PoiraziLabMarker]{Poirazi Lab})\label{IMBBFoRTHFellowshipMarker}: 5,000\euro
-        \item \textit{\href{https://global.upenn.edu/isss/j1scholar}{UPenn Visiting Scholar}} \textbf{funding} (\textit{Dec. 2022 -- March 2023}, \hyperref[KordingLabMarker]{Kording Lab}) \label{UPennVisitingScholarFundingMarker}: \$6,000
-        \item \textit{\href{https://erasmus-plus.ec.europa.eu/opportunities/opportunities-for-individuals/students/traineeships-abroad-for-students}{Erasmus+}}/\href{https://www.iky.gr/en/discover-erasmus}{IKY} \textbf{funding} (\textit{Dec. 2022 -- March 2023}, \hyperref[KordingLabMarker]{UPenn travel \& stay}): 4,500\euro
-\end{itemize}
+\begin{cvlist}
+  \cvline
+    {\blacklink{https://gsas.nyu.edu/admissions/financial-aid/graduate-school-fellowships-and-assistantships.html}{\textit{Henry M. MacCracken Fellowship}}, NYU Ph.D.: \$36,050/year}
+    {Sept. 2025 -- present}
+  \cvline
+    {\textit{BRAIN NeuroAI Early-Career Scholar}, NIH/DARPA honorarium: \$400}
+    {Nov. 2024}
+  \cvline
+    {\blacklink{https://www.cshl.edu/research/neuroscience/neuroai/}{\textit{CSHL NeuroAI Program}} funding, Banerjee Lab: \$40,000}
+    {June 2024 -- Nov. 2024}
+  \cvline
+    {\blacklink{https://erasmus-plus.ec.europa.eu/opportunities/opportunities-for-individuals/students/traineeships-abroad-for-students}{\textit{Erasmus+}}/\blacklink{https://www.iky.gr/en/discover-erasmus}{IKY} funding, CSHL travel \& stay: \texteuro 3,600}
+    {June 2024 -- Aug. 2024}
+  \cvline
+    {\textit{IMBB-FoRTH} M.Sc. fellowships, Poirazi Lab: \texteuro 5,000}
+    {July 2023 -- April 2024}
+  \cvline
+    {\blacklink{https://global.upenn.edu/isss/j1scholar}{\textit{UPenn Visiting Scholar}} funding, Kording Lab: \$6,000}
+    {Dec. 2022 -- March 2023}
+  \cvline
+    {\blacklink{https://erasmus-plus.ec.europa.eu/opportunities/opportunities-for-individuals/students/traineeships-abroad-for-students}{\textit{Erasmus+}}/\blacklink{https://www.iky.gr/en/discover-erasmus}{IKY} funding, UPenn travel \& stay: \texteuro 4,500}
+    {Dec. 2022 -- March 2023}
+\end{cvlist}
 
-%-----------CONFERENCES, WORKSHOPS & SUMMER SCHOOLS-----------------
-\section{Conferences, Workshops \& Summer Schools}
-  \begin{itemize}
-    \item \href{https://jtnworkshop2025.flatironinstitute.org/}{\textit{Junior Theoretical Neuroscientist (JTN) Workshop 2025}} @ \href{https://www.simonsfoundation.org/flatiron/center-for-computational-neuroscience/}{Flatiron Institute}, New York, USA
-    \item \href{https://sandworkshop.github.io/}{\textit{The 11th Workshop on Statistical Analysis of Neural Data (SAND) 2025}} @ \href{https://www.simonsfoundation.org/flatiron/}{Flatiron Institute}, New York, USA
-    \item \label{BrainNeuroAIWorkshop2024PosterMarker} \href{https://n4solutionsllc.com/brainneuroai/}{{
-    \raisebox{-0.55em}{\includegraphics[height=2.5em]{icons/brain_neuroai_workshop.png}}} \textit{BRAIN NeuroAI Workshop 2024}} @ \href{https://www.nih.gov/}{\raisebox{-0.6em}{\includegraphics[height=2.2em]{icons/nih.png}}}, Bethesda, Maryland, USA (\href{https://raw.githubusercontent.com/ckaraneen/brain-neuroai-workshop-2024/main/poster.pdf}{\textbf{poster}})
-    \item \href{https://meetings.cshl.edu/meetings.aspx?meet=NAISYS&year=24}{{{\raisebox{-0.6em}{\includegraphics[height=2.2em]{icons/naisys.png}}}}NAISys2024}: \textit{From Neuroscience to Artificial Intelligence 2024} @ \href{https://www.cshl.edu/}{\raisebox{-0.3em}{\includegraphics[height=1.5em]{icons/cshl.png}}}, New York, USA
-    \item \label{MLSS2024PosterMarker} \href{https://groups.oist.jp/mlss}{{{\raisebox{-0.04em}{\includegraphics[height=0.75em]{icons/mlss.jpg}}}}2024}: \textit{Machine Learning Summer School 2024} @ \href{https://www.oist.jp/}{\raisebox{-0.6em}{\includegraphics[height=2.2em]{icons/oist.png}}}, Okinawa, Japan (\href{https://raw.githubusercontent.com/ckaraneen/mlss2024/main/poster.pdf}{\textbf{poster}})
-  \end{itemize}
+%-----------MENTORING & TEACHING-----------------
+\section{Mentoring \& Teaching}
+\begin{cvlist}
+  % TODO: add teaching / TA work at NYU, if any.
+  \cvline
+    {\href{https://www.linkedin.com/in/henry-flynn/}{\textit{Henry J. Flynn}}, \href{https://drexel.edu/}{\logo{drexel}Drexel University} student, Poirazi Lab: under my supervision, built on my PyBpod work and improved the \href{https://github.com/Poirazi-Lab/mouse2afc}{Mouse2AFC protocol}.}
+    {April 2023 -- Aug. 2023}
+\end{cvlist}
 
-%-----------PUBLICATIONS-----------------
-\section{Publications}
-\begin{enumerate}
-\item \label{KaraneenEtAl2026Marker} Christos Karaneen, Erik W. Schomburg, Dmitri B. Chklovskii, ``\textit{Reproducibility and model-selection stability in connectome-constrained circuit modeling}'', bioRxiv, 2026 (\url{https://doi.org/10.64898/2026.04.18.717873})
-\item \label{NeuroscienceMScThesisMarker} Christos Karageorgiou Kaneen, ``\textit{Meta-learning synaptic plasticity rules to approximate gradient descent}'', M.Sc. Thesis, School of Medicine, University of Crete, Heraklion, Greece, 2024 (\url{https://elocus.lib.uoc.gr/dlib/0/c/8/metadata-dlib-1713262345-844945-28206.tkl})
-\item Christos Karageorgiou Kaneen, ``\textit{Methodology for designing GDPR compliant IoT applications}'', M.Eng. Thesis, School of Electrical and Computer Engineering, Technical University of Crete, Chania, Greece, 2019 (\url{https://doi.org/10.26233/heallink.tuc.84151})
-\item Christos Karageorgiou Kaneen, E.G.M. Petrakis, ``\textit{Towards evaluating GDPR compliance in IoT applications}'', Procedia Computer Science, Volume 176, 2020, Pages 2989-2998 (\url{https://doi.org/10.1016/j.procs.2020.09.204})
-\end{enumerate}
+% TODO: skills line, e.g.
+% \section{Skills}
+% \begin{cvlist}
+%   \item \textbf{Programming}: ...
+% \end{cvlist}
 
-\blfootnote{\large{Last update: \textit{\today}. For latest CV, \href{https://raw.githubusercontent.com/ckaraneen/cv/master/cv.pdf}{\textbf{click here}}.}}
+\blfootnote{\small Updated \ifcase\month\or January\or February\or March\or April\or May\or June\or July\or August\or September\or October\or November\or December\fi\ \number\year. For the latest CV, \href{\cvurl}{\textbf{click here}}.}
 \end{document}
