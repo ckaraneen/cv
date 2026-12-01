@@ -430,21 +430,18 @@ TEMPLATE = """<!doctype html>
   <footer>Updated {updated}. Latest CV as a PDF: <a href="{cvurl}"><strong>standard</strong></a> or <a href="{plainurl}"><strong>plain</strong></a> (no logos).</footer>
 </main>
 <script>
-  // Logos / plain switch; the choice is remembered on this device.
+  // Logos / plain switch. Every visit starts with the page's default (logos on).
   (function () {{
-    var btn = document.getElementById("logos"), dl = document.getElementById("dl"), KEY = "cv-plain";
+    var btn = document.getElementById("logos"), dl = document.getElementById("dl");
     function set(plain) {{
       document.body.classList.toggle("plain", plain);
       btn.setAttribute("aria-checked", plain ? "false" : "true");
       dl.href = plain ? dl.dataset.plain : dl.dataset.logos;  // download matches the switch
     }}
-    var saved = null;
-    try {{ saved = localStorage.getItem(KEY); }} catch (e) {{}}
-    set(saved === null ? document.body.classList.contains("plain") : saved === "1");
+    try {{ localStorage.removeItem("cv-plain"); }} catch (e) {{}}  // forget choices saved by earlier versions
+    set(document.body.classList.contains("plain"));
     btn.addEventListener("click", function () {{
-      var plain = !document.body.classList.contains("plain");
-      set(plain);
-      try {{ localStorage.setItem(KEY, plain ? "1" : "0"); }} catch (e) {{}}
+      set(!document.body.classList.contains("plain"));
     }});
   }})();
   // Expand every section for printing, then restore what was collapsed.
