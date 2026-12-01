@@ -4,7 +4,7 @@
 % Logos/icons switch
 %
 %   With logos (default):   pdflatex cv
-%   Without logos:          pdflatex -jobname=cv-nologos "\def\nologos{}\input{cv}"
+%   Without logos:          pdflatex -jobname=cv-plain "\def\nologos{}\input{cv}"
 %
 % ...or change \logostrue to \logosfalse below.
 \newif\iflogos
@@ -79,9 +79,9 @@
 \definecolor{scholarblue}{HTML}{4285F4}
 
 % Where the latest PDF of this CV lives.
-\newcommand{\cvurl}{https://raw.githubusercontent.com/ckaraneen/cv/master/cv.pdf}
-\newcommand{\plainurl}{https://raw.githubusercontent.com/ckaraneen/cv/master/cv-nologos.pdf}
-\newcommand{\siteurl}{https://ckaraneen.github.io/cv/}
+\newcommand{\cvurl}{https://ckaraneen.github.io/cv/cv.pdf}
+\newcommand{\plainurl}{https://ckaraneen.github.io/cv/cv-plain.pdf}
+\newcommand{\siteurl}{https://ckaraneen.github.io/}
 % The phone icon: not a link. Hovering shows \phonetext in viewers that
 % support tooltips (an invisible button over the icon carries the tooltip).
 % Without logos the text itself is printed.
